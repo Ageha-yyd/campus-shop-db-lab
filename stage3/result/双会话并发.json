@@ -1,0 +1,4185 @@
+[
+  {
+    "case": "write_commit",
+    "environment": {
+      "Version": "17.0.1000.7",
+      "DBName": "MilkTeaShopV20_Verify_Test",
+      "RCSI": false
+    },
+    "sessions": {
+      "A": {
+        "SPID": 87,
+        "OpenTransactions": 0,
+        "IsolationLevel": 2
+      },
+      "B": {
+        "SPID": 89,
+        "OpenTransactions": 0,
+        "IsolationLevel": 2
+      }
+    },
+    "trace": [
+      {
+        "at": "2026-12-05T02:46:26.446645+00:00",
+        "step": "A1",
+        "event": "start",
+        "session": 87,
+        "sql": "\n-- STEP A1\nBEGIN TRAN;\nEXEC dbo.usp_CompleteOrder 'S3-ORDER','E001';\n"
+      },
+      {
+        "at": "2026-12-05T02:46:26.494501+00:00",
+        "step": "A1",
+        "event": "end",
+        "session": 87,
+        "rows": []
+      },
+      {
+        "at": "2026-12-05T02:46:26.495292+00:00",
+        "step": "B1",
+        "event": "start",
+        "session": 89,
+        "sql": "\n-- STEP B1\nEXEC dbo.usp_Receive 'S3-P','E003';\n"
+      },
+      {
+        "at": "2026-12-05T02:46:26.619435+00:00",
+        "event": "lock snapshot",
+        "requests": [
+          {
+            "session_id": 89,
+            "blocking_session_id": 87,
+            "wait_type": "LCK_M_U",
+            "wait_resource": "KEY: 28:72057594047299584 (3c0faa4f03db)"
+          }
+        ],
+        "locks": [
+          {
+            "SessionId": 87,
+            "Resource": "DATABASE",
+            "Mode": "S",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 87,
+            "Resource": "KEY",
+            "Mode": "RangeS-U",
+            "Status": "GRANT",
+            "KeyResource": "(6e69945b5faf)                                                                                                                                                                                                                                                  ",
+            "TableName": "OrderLine"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "KEY",
+            "Mode": "X",
+            "Status": "GRANT",
+            "KeyResource": "(57b6f35df702)                                                                                                                                                                                                                                                  ",
+            "TableName": "ShopOrder"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "KEY",
+            "Mode": "RangeS-U",
+            "Status": "GRANT",
+            "KeyResource": "(46a12712ae3c)                                                                                                                                                                                                                                                  ",
+            "TableName": "OrderLine"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "KEY",
+            "Mode": "X",
+            "Status": "GRANT",
+            "KeyResource": "(3c0faa4f03db)                                                                                                                                                                                                                                                  ",
+            "TableName": "Inventory"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "KEY",
+            "Mode": "RangeX-X",
+            "Status": "GRANT",
+            "KeyResource": "(53dc15d3a8a1)                                                                                                                                                                                                                                                  ",
+            "TableName": "OrderLine"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "KEY",
+            "Mode": "X",
+            "Status": "GRANT",
+            "KeyResource": "(8fb5a6e4f8c4)                                                                                                                                                                                                                                                  ",
+            "TableName": "StockAudit"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "KEY",
+            "Mode": "RangeS-U",
+            "Status": "GRANT",
+            "KeyResource": "(05439d84d1fc)                                                                                                                                                                                                                                                  ",
+            "TableName": "OrderLine"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "OBJECT",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 87,
+            "Resource": "OBJECT",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 87,
+            "Resource": "OBJECT",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 87,
+            "Resource": "OBJECT",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 87,
+            "Resource": "PAGE",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "1:336                                                                                                                                                                                                                                                           ",
+            "TableName": "Inventory"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "PAGE",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "1:416                                                                                                                                                                                                                                                           ",
+            "TableName": "ShopOrder"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "PAGE",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "1:424                                                                                                                                                                                                                                                           ",
+            "TableName": "OrderLine"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "PAGE",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "1:640                                                                                                                                                                                                                                                           ",
+            "TableName": "StockAudit"
+          },
+          {
+            "SessionId": 89,
+            "Resource": "DATABASE",
+            "Mode": "S",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 89,
+            "Resource": "KEY",
+            "Mode": "U",
+            "Status": "WAIT",
+            "KeyResource": "(3c0faa4f03db)                                                                                                                                                                                                                                                  ",
+            "TableName": "Inventory"
+          },
+          {
+            "SessionId": 89,
+            "Resource": "KEY",
+            "Mode": "U",
+            "Status": "GRANT",
+            "KeyResource": "(21bb46751a0e)                                                                                                                                                                                                                                                  ",
+            "TableName": "Restock"
+          },
+          {
+            "SessionId": 89,
+            "Resource": "KEY",
+            "Mode": "RangeS-S",
+            "Status": "GRANT",
+            "KeyResource": "(f5fc9e27c3f1)                                                                                                                                                                                                                                                  ",
+            "TableName": "RestockLine"
+          },
+          {
+            "SessionId": 89,
+            "Resource": "OBJECT",
+            "Mode": "IS",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 89,
+            "Resource": "OBJECT",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 89,
+            "Resource": "OBJECT",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 89,
+            "Resource": "PAGE",
+            "Mode": "IU",
+            "Status": "GRANT",
+            "KeyResource": "1:336                                                                                                                                                                                                                                                           ",
+            "TableName": "Inventory"
+          },
+          {
+            "SessionId": 89,
+            "Resource": "PAGE",
+            "Mode": "IU",
+            "Status": "GRANT",
+            "KeyResource": "1:704                                                                                                                                                                                                                                                           ",
+            "TableName": "Restock"
+          },
+          {
+            "SessionId": 89,
+            "Resource": "PAGE",
+            "Mode": "IS",
+            "Status": "GRANT",
+            "KeyResource": "1:712                                                                                                                                                                                                                                                           ",
+            "TableName": "RestockLine"
+          }
+        ],
+        "inventory_keys": [
+          {
+            "ProductCode": "D001",
+            "KeyResource": "(3c0faa4f03db)"
+          },
+          {
+            "ProductCode": "D002",
+            "KeyResource": "(002d1f143d21)"
+          }
+        ]
+      },
+      {
+        "at": "2026-12-05T02:46:26.619452+00:00",
+        "step": "A2",
+        "event": "start",
+        "session": 87,
+        "sql": "\n-- STEP A2\nCOMMIT;\n"
+      },
+      {
+        "at": "2026-12-05T02:46:26.621429+00:00",
+        "step": "A2",
+        "event": "end",
+        "session": 87,
+        "rows": []
+      },
+      {
+        "at": "2026-12-05T02:46:26.622214+00:00",
+        "step": "B1",
+        "event": "end",
+        "session": 89,
+        "rows": []
+      }
+    ],
+    "initial": {
+      "inventory": [
+        {
+          "ProductCode": "D001",
+          "Quantity": 10
+        },
+        {
+          "ProductCode": "D002",
+          "Quantity": 8
+        }
+      ],
+      "orders": [
+        {
+          "OrderNo": "S3-ORDER",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-Q",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-SIX-A",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-SIX-B",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        }
+      ],
+      "lines": [
+        {
+          "OrderNo": "S3-ORDER",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 2,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        },
+        {
+          "OrderNo": "S3-Q",
+          "LineNumber": 1,
+          "ProductCode": "D002",
+          "Quantity": 1,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "7.00"
+        },
+        {
+          "OrderNo": "S3-SIX-A",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 6,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        },
+        {
+          "OrderNo": "S3-SIX-B",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 6,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        }
+      ],
+      "receipts": [
+        {
+          "ReceiptNo": "S3-P",
+          "Status": "PENDING",
+          "ReceivedAt": null,
+          "EmployeeCode": "E003"
+        },
+        {
+          "ReceiptNo": "S3-RQ",
+          "Status": "PENDING",
+          "ReceivedAt": null,
+          "EmployeeCode": "E003"
+        }
+      ],
+      "receipt_lines": [
+        {
+          "ReceiptNo": "S3-P",
+          "ProductCode": "D001",
+          "Quantity": 5
+        },
+        {
+          "ReceiptNo": "S3-RQ",
+          "ProductCode": "D002",
+          "Quantity": 3
+        }
+      ],
+      "audit": []
+    },
+    "final": {
+      "inventory": [
+        {
+          "ProductCode": "D001",
+          "Quantity": 13
+        },
+        {
+          "ProductCode": "D002",
+          "Quantity": 8
+        }
+      ],
+      "orders": [
+        {
+          "OrderNo": "S3-ORDER",
+          "Status": "COMPLETED",
+          "PaidAmount": "12.00",
+          "StockApplied": true
+        },
+        {
+          "OrderNo": "S3-Q",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-SIX-A",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-SIX-B",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        }
+      ],
+      "lines": [
+        {
+          "OrderNo": "S3-ORDER",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 2,
+          "ListPrice": "6.00",
+          "DiscountRate": "0.0000",
+          "UnitPrice": "6.00"
+        },
+        {
+          "OrderNo": "S3-Q",
+          "LineNumber": 1,
+          "ProductCode": "D002",
+          "Quantity": 1,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "7.00"
+        },
+        {
+          "OrderNo": "S3-SIX-A",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 6,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        },
+        {
+          "OrderNo": "S3-SIX-B",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 6,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        }
+      ],
+      "receipts": [
+        {
+          "ReceiptNo": "S3-P",
+          "Status": "RECEIVED",
+          "ReceivedAt": "2026-12-05 02:46:26.622000",
+          "EmployeeCode": "E003"
+        },
+        {
+          "ReceiptNo": "S3-RQ",
+          "Status": "PENDING",
+          "ReceivedAt": null,
+          "EmployeeCode": "E003"
+        }
+      ],
+      "receipt_lines": [
+        {
+          "ReceiptNo": "S3-P",
+          "ProductCode": "D001",
+          "Quantity": 5
+        },
+        {
+          "ReceiptNo": "S3-RQ",
+          "ProductCode": "D002",
+          "Quantity": 3
+        }
+      ],
+      "audit": [
+        {
+          "ProductCode": "D001",
+          "BeforeQty": 10,
+          "AfterQty": 8,
+          "Delta": -2,
+          "EventType": "UPDATE",
+          "Actor": "E001",
+          "Reason": "S3-ORDER",
+          "RecordedAt": "2026-12-05 02:46:26.493000"
+        },
+        {
+          "ProductCode": "D001",
+          "BeforeQty": 8,
+          "AfterQty": 13,
+          "Delta": 5,
+          "EventType": "UPDATE",
+          "Actor": "E003",
+          "Reason": "S3-P",
+          "RecordedAt": "2026-12-05 02:46:26.621000"
+        }
+      ]
+    },
+    "reads": [],
+    "expected_stock": [
+      13,
+      8
+    ],
+    "actual_stock": [
+      13,
+      8
+    ]
+  },
+  {
+    "case": "write_rollback",
+    "environment": {
+      "Version": "17.0.1000.7",
+      "DBName": "MilkTeaShopV20_Verify_Test",
+      "RCSI": false
+    },
+    "sessions": {
+      "A": {
+        "SPID": 87,
+        "OpenTransactions": 0,
+        "IsolationLevel": 2
+      },
+      "B": {
+        "SPID": 89,
+        "OpenTransactions": 0,
+        "IsolationLevel": 2
+      }
+    },
+    "trace": [
+      {
+        "at": "2026-12-05T02:46:26.640434+00:00",
+        "step": "A1",
+        "event": "start",
+        "session": 87,
+        "sql": "\n-- STEP A1\nBEGIN TRAN;\nEXEC dbo.usp_CompleteOrder 'S3-ORDER','E001';\n"
+      },
+      {
+        "at": "2026-12-05T02:46:26.641388+00:00",
+        "step": "A1",
+        "event": "end",
+        "session": 87,
+        "rows": []
+      },
+      {
+        "at": "2026-12-05T02:46:26.641650+00:00",
+        "step": "B1",
+        "event": "start",
+        "session": 89,
+        "sql": "\n-- STEP B1\nEXEC dbo.usp_Receive 'S3-P','E003';\n"
+      },
+      {
+        "at": "2026-12-05T02:46:26.697282+00:00",
+        "event": "lock snapshot",
+        "requests": [
+          {
+            "session_id": 89,
+            "blocking_session_id": 87,
+            "wait_type": "LCK_M_U",
+            "wait_resource": "KEY: 28:72057594047299584 (3c0faa4f03db)"
+          }
+        ],
+        "locks": [
+          {
+            "SessionId": 87,
+            "Resource": "DATABASE",
+            "Mode": "S",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 87,
+            "Resource": "KEY",
+            "Mode": "RangeS-U",
+            "Status": "GRANT",
+            "KeyResource": "(6e69945b5faf)                                                                                                                                                                                                                                                  ",
+            "TableName": "OrderLine"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "KEY",
+            "Mode": "X",
+            "Status": "GRANT",
+            "KeyResource": "(3c0faa4f03db)                                                                                                                                                                                                                                                  ",
+            "TableName": "Inventory"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "KEY",
+            "Mode": "X",
+            "Status": "GRANT",
+            "KeyResource": "(57b6f35df702)                                                                                                                                                                                                                                                  ",
+            "TableName": "ShopOrder"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "KEY",
+            "Mode": "RangeS-U",
+            "Status": "GRANT",
+            "KeyResource": "(46a12712ae3c)                                                                                                                                                                                                                                                  ",
+            "TableName": "OrderLine"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "KEY",
+            "Mode": "X",
+            "Status": "GRANT",
+            "KeyResource": "(1dfff3cf9eaa)                                                                                                                                                                                                                                                  ",
+            "TableName": "StockAudit"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "KEY",
+            "Mode": "RangeX-X",
+            "Status": "GRANT",
+            "KeyResource": "(53dc15d3a8a1)                                                                                                                                                                                                                                                  ",
+            "TableName": "OrderLine"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "KEY",
+            "Mode": "RangeS-U",
+            "Status": "GRANT",
+            "KeyResource": "(05439d84d1fc)                                                                                                                                                                                                                                                  ",
+            "TableName": "OrderLine"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "OBJECT",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 87,
+            "Resource": "OBJECT",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 87,
+            "Resource": "OBJECT",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 87,
+            "Resource": "OBJECT",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 87,
+            "Resource": "PAGE",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "1:336                                                                                                                                                                                                                                                           ",
+            "TableName": "Inventory"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "PAGE",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "1:416                                                                                                                                                                                                                                                           ",
+            "TableName": "ShopOrder"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "PAGE",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "1:424                                                                                                                                                                                                                                                           ",
+            "TableName": "OrderLine"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "PAGE",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "1:640                                                                                                                                                                                                                                                           ",
+            "TableName": "StockAudit"
+          },
+          {
+            "SessionId": 89,
+            "Resource": "DATABASE",
+            "Mode": "S",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 89,
+            "Resource": "KEY",
+            "Mode": "U",
+            "Status": "GRANT",
+            "KeyResource": "(21bb46751a0e)                                                                                                                                                                                                                                                  ",
+            "TableName": "Restock"
+          },
+          {
+            "SessionId": 89,
+            "Resource": "KEY",
+            "Mode": "U",
+            "Status": "WAIT",
+            "KeyResource": "(3c0faa4f03db)                                                                                                                                                                                                                                                  ",
+            "TableName": "Inventory"
+          },
+          {
+            "SessionId": 89,
+            "Resource": "KEY",
+            "Mode": "RangeS-S",
+            "Status": "GRANT",
+            "KeyResource": "(f5fc9e27c3f1)                                                                                                                                                                                                                                                  ",
+            "TableName": "RestockLine"
+          },
+          {
+            "SessionId": 89,
+            "Resource": "OBJECT",
+            "Mode": "IS",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 89,
+            "Resource": "OBJECT",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 89,
+            "Resource": "OBJECT",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 89,
+            "Resource": "PAGE",
+            "Mode": "IU",
+            "Status": "GRANT",
+            "KeyResource": "1:336                                                                                                                                                                                                                                                           ",
+            "TableName": "Inventory"
+          },
+          {
+            "SessionId": 89,
+            "Resource": "PAGE",
+            "Mode": "IU",
+            "Status": "GRANT",
+            "KeyResource": "1:704                                                                                                                                                                                                                                                           ",
+            "TableName": "Restock"
+          },
+          {
+            "SessionId": 89,
+            "Resource": "PAGE",
+            "Mode": "IS",
+            "Status": "GRANT",
+            "KeyResource": "1:712                                                                                                                                                                                                                                                           ",
+            "TableName": "RestockLine"
+          }
+        ],
+        "inventory_keys": [
+          {
+            "ProductCode": "D001",
+            "KeyResource": "(3c0faa4f03db)"
+          },
+          {
+            "ProductCode": "D002",
+            "KeyResource": "(002d1f143d21)"
+          }
+        ]
+      },
+      {
+        "at": "2026-12-05T02:46:26.697300+00:00",
+        "step": "A2",
+        "event": "start",
+        "session": 87,
+        "sql": "\n-- STEP A2\nROLLBACK;\n"
+      },
+      {
+        "at": "2026-12-05T02:46:26.697661+00:00",
+        "step": "A2",
+        "event": "end",
+        "session": 87,
+        "rows": []
+      },
+      {
+        "at": "2026-12-05T02:46:26.698225+00:00",
+        "step": "B1",
+        "event": "end",
+        "session": 89,
+        "rows": []
+      }
+    ],
+    "initial": {
+      "inventory": [
+        {
+          "ProductCode": "D001",
+          "Quantity": 10
+        },
+        {
+          "ProductCode": "D002",
+          "Quantity": 8
+        }
+      ],
+      "orders": [
+        {
+          "OrderNo": "S3-ORDER",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-Q",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-SIX-A",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-SIX-B",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        }
+      ],
+      "lines": [
+        {
+          "OrderNo": "S3-ORDER",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 2,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        },
+        {
+          "OrderNo": "S3-Q",
+          "LineNumber": 1,
+          "ProductCode": "D002",
+          "Quantity": 1,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "7.00"
+        },
+        {
+          "OrderNo": "S3-SIX-A",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 6,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        },
+        {
+          "OrderNo": "S3-SIX-B",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 6,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        }
+      ],
+      "receipts": [
+        {
+          "ReceiptNo": "S3-P",
+          "Status": "PENDING",
+          "ReceivedAt": null,
+          "EmployeeCode": "E003"
+        },
+        {
+          "ReceiptNo": "S3-RQ",
+          "Status": "PENDING",
+          "ReceivedAt": null,
+          "EmployeeCode": "E003"
+        }
+      ],
+      "receipt_lines": [
+        {
+          "ReceiptNo": "S3-P",
+          "ProductCode": "D001",
+          "Quantity": 5
+        },
+        {
+          "ReceiptNo": "S3-RQ",
+          "ProductCode": "D002",
+          "Quantity": 3
+        }
+      ],
+      "audit": []
+    },
+    "final": {
+      "inventory": [
+        {
+          "ProductCode": "D001",
+          "Quantity": 15
+        },
+        {
+          "ProductCode": "D002",
+          "Quantity": 8
+        }
+      ],
+      "orders": [
+        {
+          "OrderNo": "S3-ORDER",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-Q",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-SIX-A",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-SIX-B",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        }
+      ],
+      "lines": [
+        {
+          "OrderNo": "S3-ORDER",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 2,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        },
+        {
+          "OrderNo": "S3-Q",
+          "LineNumber": 1,
+          "ProductCode": "D002",
+          "Quantity": 1,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "7.00"
+        },
+        {
+          "OrderNo": "S3-SIX-A",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 6,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        },
+        {
+          "OrderNo": "S3-SIX-B",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 6,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        }
+      ],
+      "receipts": [
+        {
+          "ReceiptNo": "S3-P",
+          "Status": "RECEIVED",
+          "ReceivedAt": "2026-12-05 02:46:26.697000",
+          "EmployeeCode": "E003"
+        },
+        {
+          "ReceiptNo": "S3-RQ",
+          "Status": "PENDING",
+          "ReceivedAt": null,
+          "EmployeeCode": "E003"
+        }
+      ],
+      "receipt_lines": [
+        {
+          "ReceiptNo": "S3-P",
+          "ProductCode": "D001",
+          "Quantity": 5
+        },
+        {
+          "ReceiptNo": "S3-RQ",
+          "ProductCode": "D002",
+          "Quantity": 3
+        }
+      ],
+      "audit": [
+        {
+          "ProductCode": "D001",
+          "BeforeQty": 10,
+          "AfterQty": 15,
+          "Delta": 5,
+          "EventType": "UPDATE",
+          "Actor": "E003",
+          "Reason": "S3-P",
+          "RecordedAt": "2026-12-05 02:46:26.697000"
+        }
+      ]
+    },
+    "reads": [],
+    "expected_stock": [
+      15,
+      8
+    ],
+    "actual_stock": [
+      15,
+      8
+    ]
+  },
+  {
+    "case": "dirty",
+    "environment": {
+      "Version": "17.0.1000.7",
+      "DBName": "MilkTeaShopV20_Verify_Test",
+      "RCSI": false
+    },
+    "sessions": {
+      "A": {
+        "SPID": 87,
+        "OpenTransactions": 0,
+        "IsolationLevel": 2
+      },
+      "B": {
+        "SPID": 89,
+        "OpenTransactions": 0,
+        "IsolationLevel": 1
+      }
+    },
+    "trace": [
+      {
+        "at": "2026-12-05T02:46:26.709887+00:00",
+        "step": "A1",
+        "event": "start",
+        "session": 87,
+        "sql": "\n-- STEP A1\nBEGIN TRAN;\nEXEC dbo.usp_Receive 'S3-P','E003';\n"
+      },
+      {
+        "at": "2026-12-05T02:46:26.710548+00:00",
+        "step": "A1",
+        "event": "end",
+        "session": 87,
+        "rows": []
+      },
+      {
+        "at": "2026-12-05T02:46:26.710562+00:00",
+        "step": "B1",
+        "event": "start",
+        "session": 89,
+        "sql": "\n-- STEP B1\nSET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;\nSELECT Quantity FROM dbo.Inventory WHERE ProductCode='D001';\n"
+      },
+      {
+        "at": "2026-12-05T02:46:26.711710+00:00",
+        "step": "B1",
+        "event": "end",
+        "session": 89,
+        "rows": [
+          [
+            {
+              "Quantity": 15
+            }
+          ]
+        ]
+      },
+      {
+        "at": "2026-12-05T02:46:26.711728+00:00",
+        "step": "A2",
+        "event": "start",
+        "session": 87,
+        "sql": "\n-- STEP A2\nROLLBACK;\n"
+      },
+      {
+        "at": "2026-12-05T02:46:26.711924+00:00",
+        "step": "A2",
+        "event": "end",
+        "session": 87,
+        "rows": []
+      },
+      {
+        "at": "2026-12-05T02:46:26.711930+00:00",
+        "step": "B2",
+        "event": "start",
+        "session": 89,
+        "sql": "\n-- STEP B2\nSELECT Quantity FROM dbo.Inventory WHERE ProductCode='D001';\n"
+      },
+      {
+        "at": "2026-12-05T02:46:26.712298+00:00",
+        "step": "B2",
+        "event": "end",
+        "session": 89,
+        "rows": [
+          [
+            {
+              "Quantity": 10
+            }
+          ]
+        ]
+      }
+    ],
+    "initial": {
+      "inventory": [
+        {
+          "ProductCode": "D001",
+          "Quantity": 10
+        },
+        {
+          "ProductCode": "D002",
+          "Quantity": 8
+        }
+      ],
+      "orders": [
+        {
+          "OrderNo": "S3-ORDER",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-Q",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-SIX-A",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-SIX-B",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        }
+      ],
+      "lines": [
+        {
+          "OrderNo": "S3-ORDER",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 2,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        },
+        {
+          "OrderNo": "S3-Q",
+          "LineNumber": 1,
+          "ProductCode": "D002",
+          "Quantity": 1,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "7.00"
+        },
+        {
+          "OrderNo": "S3-SIX-A",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 6,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        },
+        {
+          "OrderNo": "S3-SIX-B",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 6,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        }
+      ],
+      "receipts": [
+        {
+          "ReceiptNo": "S3-P",
+          "Status": "PENDING",
+          "ReceivedAt": null,
+          "EmployeeCode": "E003"
+        },
+        {
+          "ReceiptNo": "S3-RQ",
+          "Status": "PENDING",
+          "ReceivedAt": null,
+          "EmployeeCode": "E003"
+        }
+      ],
+      "receipt_lines": [
+        {
+          "ReceiptNo": "S3-P",
+          "ProductCode": "D001",
+          "Quantity": 5
+        },
+        {
+          "ReceiptNo": "S3-RQ",
+          "ProductCode": "D002",
+          "Quantity": 3
+        }
+      ],
+      "audit": []
+    },
+    "final": {
+      "inventory": [
+        {
+          "ProductCode": "D001",
+          "Quantity": 10
+        },
+        {
+          "ProductCode": "D002",
+          "Quantity": 8
+        }
+      ],
+      "orders": [
+        {
+          "OrderNo": "S3-ORDER",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-Q",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-SIX-A",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-SIX-B",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        }
+      ],
+      "lines": [
+        {
+          "OrderNo": "S3-ORDER",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 2,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        },
+        {
+          "OrderNo": "S3-Q",
+          "LineNumber": 1,
+          "ProductCode": "D002",
+          "Quantity": 1,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "7.00"
+        },
+        {
+          "OrderNo": "S3-SIX-A",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 6,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        },
+        {
+          "OrderNo": "S3-SIX-B",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 6,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        }
+      ],
+      "receipts": [
+        {
+          "ReceiptNo": "S3-P",
+          "Status": "PENDING",
+          "ReceivedAt": null,
+          "EmployeeCode": "E003"
+        },
+        {
+          "ReceiptNo": "S3-RQ",
+          "Status": "PENDING",
+          "ReceivedAt": null,
+          "EmployeeCode": "E003"
+        }
+      ],
+      "receipt_lines": [
+        {
+          "ReceiptNo": "S3-P",
+          "ProductCode": "D001",
+          "Quantity": 5
+        },
+        {
+          "ReceiptNo": "S3-RQ",
+          "ProductCode": "D002",
+          "Quantity": 3
+        }
+      ],
+      "audit": []
+    },
+    "reads": [
+      15,
+      10
+    ],
+    "expected_stock": [
+      10,
+      8
+    ],
+    "actual_stock": [
+      10,
+      8
+    ]
+  },
+  {
+    "case": "committed",
+    "environment": {
+      "Version": "17.0.1000.7",
+      "DBName": "MilkTeaShopV20_Verify_Test",
+      "RCSI": false
+    },
+    "sessions": {
+      "A": {
+        "SPID": 87,
+        "OpenTransactions": 0,
+        "IsolationLevel": 2
+      },
+      "B": {
+        "SPID": 89,
+        "OpenTransactions": 0,
+        "IsolationLevel": 2
+      }
+    },
+    "trace": [
+      {
+        "at": "2026-12-05T02:46:26.723230+00:00",
+        "step": "A1",
+        "event": "start",
+        "session": 87,
+        "sql": "\n-- STEP A1\nBEGIN TRAN;\nEXEC dbo.usp_Receive 'S3-P','E003';\n"
+      },
+      {
+        "at": "2026-12-05T02:46:26.723930+00:00",
+        "step": "A1",
+        "event": "end",
+        "session": 87,
+        "rows": []
+      },
+      {
+        "at": "2026-12-05T02:46:26.724129+00:00",
+        "step": "B1",
+        "event": "start",
+        "session": 89,
+        "sql": "\n-- STEP B1\nSET TRANSACTION ISOLATION LEVEL READ COMMITTED;\nSELECT Quantity FROM dbo.Inventory WHERE ProductCode='D001';\n"
+      },
+      {
+        "at": "2026-12-05T02:46:26.779960+00:00",
+        "event": "lock snapshot",
+        "requests": [
+          {
+            "session_id": 89,
+            "blocking_session_id": 87,
+            "wait_type": "LCK_M_S",
+            "wait_resource": "KEY: 28:72057594047299584 (3c0faa4f03db)"
+          }
+        ],
+        "locks": [
+          {
+            "SessionId": 87,
+            "Resource": "DATABASE",
+            "Mode": "S",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 87,
+            "Resource": "KEY",
+            "Mode": "RangeS-S",
+            "Status": "GRANT",
+            "KeyResource": "(c9de2b7cfd0b)                                                                                                                                                                                                                                                  ",
+            "TableName": "RestockLine"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "KEY",
+            "Mode": "RangeS-S",
+            "Status": "GRANT",
+            "KeyResource": "(7ce12d5f1379)                                                                                                                                                                                                                                                  ",
+            "TableName": "RestockLine"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "KEY",
+            "Mode": "X",
+            "Status": "GRANT",
+            "KeyResource": "(3c0faa4f03db)                                                                                                                                                                                                                                                  ",
+            "TableName": "Inventory"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "KEY",
+            "Mode": "X",
+            "Status": "GRANT",
+            "KeyResource": "(21bb46751a0e)                                                                                                                                                                                                                                                  ",
+            "TableName": "Restock"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "KEY",
+            "Mode": "X",
+            "Status": "GRANT",
+            "KeyResource": "(92e74043f3d6)                                                                                                                                                                                                                                                  ",
+            "TableName": "StockAudit"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "KEY",
+            "Mode": "RangeS-S",
+            "Status": "GRANT",
+            "KeyResource": "(f5fc9e27c3f1)                                                                                                                                                                                                                                                  ",
+            "TableName": "RestockLine"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "OBJECT",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 87,
+            "Resource": "OBJECT",
+            "Mode": "IS",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 87,
+            "Resource": "OBJECT",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 87,
+            "Resource": "OBJECT",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 87,
+            "Resource": "PAGE",
+            "Mode": "IS",
+            "Status": "GRANT",
+            "KeyResource": "1:712                                                                                                                                                                                                                                                           ",
+            "TableName": "RestockLine"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "PAGE",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "1:336                                                                                                                                                                                                                                                           ",
+            "TableName": "Inventory"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "PAGE",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "1:640                                                                                                                                                                                                                                                           ",
+            "TableName": "StockAudit"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "PAGE",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "1:704                                                                                                                                                                                                                                                           ",
+            "TableName": "Restock"
+          },
+          {
+            "SessionId": 89,
+            "Resource": "DATABASE",
+            "Mode": "S",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 89,
+            "Resource": "KEY",
+            "Mode": "S",
+            "Status": "WAIT",
+            "KeyResource": "(3c0faa4f03db)                                                                                                                                                                                                                                                  ",
+            "TableName": "Inventory"
+          },
+          {
+            "SessionId": 89,
+            "Resource": "OBJECT",
+            "Mode": "IS",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 89,
+            "Resource": "PAGE",
+            "Mode": "IS",
+            "Status": "GRANT",
+            "KeyResource": "1:336                                                                                                                                                                                                                                                           ",
+            "TableName": "Inventory"
+          }
+        ],
+        "inventory_keys": [
+          {
+            "ProductCode": "D001",
+            "KeyResource": "(3c0faa4f03db)"
+          },
+          {
+            "ProductCode": "D002",
+            "KeyResource": "(002d1f143d21)"
+          }
+        ]
+      },
+      {
+        "at": "2026-12-05T02:46:26.779977+00:00",
+        "step": "A2",
+        "event": "start",
+        "session": 87,
+        "sql": "\n-- STEP A2\nROLLBACK;\n"
+      },
+      {
+        "at": "2026-12-05T02:46:26.780321+00:00",
+        "step": "A2",
+        "event": "end",
+        "session": 87,
+        "rows": []
+      },
+      {
+        "at": "2026-12-05T02:46:26.780567+00:00",
+        "step": "B1",
+        "event": "end",
+        "session": 89,
+        "rows": [
+          [
+            {
+              "Quantity": 10
+            }
+          ]
+        ]
+      }
+    ],
+    "initial": {
+      "inventory": [
+        {
+          "ProductCode": "D001",
+          "Quantity": 10
+        },
+        {
+          "ProductCode": "D002",
+          "Quantity": 8
+        }
+      ],
+      "orders": [
+        {
+          "OrderNo": "S3-ORDER",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-Q",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-SIX-A",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-SIX-B",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        }
+      ],
+      "lines": [
+        {
+          "OrderNo": "S3-ORDER",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 2,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        },
+        {
+          "OrderNo": "S3-Q",
+          "LineNumber": 1,
+          "ProductCode": "D002",
+          "Quantity": 1,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "7.00"
+        },
+        {
+          "OrderNo": "S3-SIX-A",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 6,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        },
+        {
+          "OrderNo": "S3-SIX-B",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 6,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        }
+      ],
+      "receipts": [
+        {
+          "ReceiptNo": "S3-P",
+          "Status": "PENDING",
+          "ReceivedAt": null,
+          "EmployeeCode": "E003"
+        },
+        {
+          "ReceiptNo": "S3-RQ",
+          "Status": "PENDING",
+          "ReceivedAt": null,
+          "EmployeeCode": "E003"
+        }
+      ],
+      "receipt_lines": [
+        {
+          "ReceiptNo": "S3-P",
+          "ProductCode": "D001",
+          "Quantity": 5
+        },
+        {
+          "ReceiptNo": "S3-RQ",
+          "ProductCode": "D002",
+          "Quantity": 3
+        }
+      ],
+      "audit": []
+    },
+    "final": {
+      "inventory": [
+        {
+          "ProductCode": "D001",
+          "Quantity": 10
+        },
+        {
+          "ProductCode": "D002",
+          "Quantity": 8
+        }
+      ],
+      "orders": [
+        {
+          "OrderNo": "S3-ORDER",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-Q",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-SIX-A",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-SIX-B",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        }
+      ],
+      "lines": [
+        {
+          "OrderNo": "S3-ORDER",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 2,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        },
+        {
+          "OrderNo": "S3-Q",
+          "LineNumber": 1,
+          "ProductCode": "D002",
+          "Quantity": 1,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "7.00"
+        },
+        {
+          "OrderNo": "S3-SIX-A",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 6,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        },
+        {
+          "OrderNo": "S3-SIX-B",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 6,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        }
+      ],
+      "receipts": [
+        {
+          "ReceiptNo": "S3-P",
+          "Status": "PENDING",
+          "ReceivedAt": null,
+          "EmployeeCode": "E003"
+        },
+        {
+          "ReceiptNo": "S3-RQ",
+          "Status": "PENDING",
+          "ReceivedAt": null,
+          "EmployeeCode": "E003"
+        }
+      ],
+      "receipt_lines": [
+        {
+          "ReceiptNo": "S3-P",
+          "ProductCode": "D001",
+          "Quantity": 5
+        },
+        {
+          "ReceiptNo": "S3-RQ",
+          "ProductCode": "D002",
+          "Quantity": 3
+        }
+      ],
+      "audit": []
+    },
+    "reads": [
+      10
+    ],
+    "expected_stock": [
+      10,
+      8
+    ],
+    "actual_stock": [
+      10,
+      8
+    ]
+  },
+  {
+    "case": "nonrepeat",
+    "environment": {
+      "Version": "17.0.1000.7",
+      "DBName": "MilkTeaShopV20_Verify_Test",
+      "RCSI": false
+    },
+    "sessions": {
+      "A": {
+        "SPID": 87,
+        "OpenTransactions": 0,
+        "IsolationLevel": 2
+      },
+      "B": {
+        "SPID": 89,
+        "OpenTransactions": 0,
+        "IsolationLevel": 2
+      }
+    },
+    "trace": [
+      {
+        "at": "2026-12-05T02:46:26.793809+00:00",
+        "step": "A1",
+        "event": "start",
+        "session": 87,
+        "sql": "\n-- STEP A1\nSET TRANSACTION ISOLATION LEVEL READ COMMITTED;\nBEGIN TRAN;\nSELECT Quantity FROM dbo.Inventory WHERE ProductCode='D001';\n"
+      },
+      {
+        "at": "2026-12-05T02:46:26.794115+00:00",
+        "step": "A1",
+        "event": "end",
+        "session": 87,
+        "rows": [
+          [
+            {
+              "Quantity": 10
+            }
+          ]
+        ]
+      },
+      {
+        "at": "2026-12-05T02:46:26.794127+00:00",
+        "step": "B1",
+        "event": "start",
+        "session": 89,
+        "sql": "\n-- STEP B1\nEXEC dbo.usp_Receive 'S3-P','E003';\n"
+      },
+      {
+        "at": "2026-12-05T02:46:26.795006+00:00",
+        "step": "B1",
+        "event": "end",
+        "session": 89,
+        "rows": []
+      },
+      {
+        "at": "2026-12-05T02:46:26.795015+00:00",
+        "step": "A2",
+        "event": "start",
+        "session": 87,
+        "sql": "\n-- STEP A2\nSELECT Quantity FROM dbo.Inventory WHERE ProductCode='D001';\nCOMMIT;\n"
+      },
+      {
+        "at": "2026-12-05T02:46:26.795383+00:00",
+        "step": "A2",
+        "event": "end",
+        "session": 87,
+        "rows": [
+          [
+            {
+              "Quantity": 15
+            }
+          ]
+        ]
+      }
+    ],
+    "initial": {
+      "inventory": [
+        {
+          "ProductCode": "D001",
+          "Quantity": 10
+        },
+        {
+          "ProductCode": "D002",
+          "Quantity": 8
+        }
+      ],
+      "orders": [
+        {
+          "OrderNo": "S3-ORDER",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-Q",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-SIX-A",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-SIX-B",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        }
+      ],
+      "lines": [
+        {
+          "OrderNo": "S3-ORDER",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 2,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        },
+        {
+          "OrderNo": "S3-Q",
+          "LineNumber": 1,
+          "ProductCode": "D002",
+          "Quantity": 1,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "7.00"
+        },
+        {
+          "OrderNo": "S3-SIX-A",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 6,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        },
+        {
+          "OrderNo": "S3-SIX-B",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 6,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        }
+      ],
+      "receipts": [
+        {
+          "ReceiptNo": "S3-P",
+          "Status": "PENDING",
+          "ReceivedAt": null,
+          "EmployeeCode": "E003"
+        },
+        {
+          "ReceiptNo": "S3-RQ",
+          "Status": "PENDING",
+          "ReceivedAt": null,
+          "EmployeeCode": "E003"
+        }
+      ],
+      "receipt_lines": [
+        {
+          "ReceiptNo": "S3-P",
+          "ProductCode": "D001",
+          "Quantity": 5
+        },
+        {
+          "ReceiptNo": "S3-RQ",
+          "ProductCode": "D002",
+          "Quantity": 3
+        }
+      ],
+      "audit": []
+    },
+    "final": {
+      "inventory": [
+        {
+          "ProductCode": "D001",
+          "Quantity": 15
+        },
+        {
+          "ProductCode": "D002",
+          "Quantity": 8
+        }
+      ],
+      "orders": [
+        {
+          "OrderNo": "S3-ORDER",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-Q",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-SIX-A",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-SIX-B",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        }
+      ],
+      "lines": [
+        {
+          "OrderNo": "S3-ORDER",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 2,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        },
+        {
+          "OrderNo": "S3-Q",
+          "LineNumber": 1,
+          "ProductCode": "D002",
+          "Quantity": 1,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "7.00"
+        },
+        {
+          "OrderNo": "S3-SIX-A",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 6,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        },
+        {
+          "OrderNo": "S3-SIX-B",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 6,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        }
+      ],
+      "receipts": [
+        {
+          "ReceiptNo": "S3-P",
+          "Status": "RECEIVED",
+          "ReceivedAt": "2026-12-05 02:46:26.794000",
+          "EmployeeCode": "E003"
+        },
+        {
+          "ReceiptNo": "S3-RQ",
+          "Status": "PENDING",
+          "ReceivedAt": null,
+          "EmployeeCode": "E003"
+        }
+      ],
+      "receipt_lines": [
+        {
+          "ReceiptNo": "S3-P",
+          "ProductCode": "D001",
+          "Quantity": 5
+        },
+        {
+          "ReceiptNo": "S3-RQ",
+          "ProductCode": "D002",
+          "Quantity": 3
+        }
+      ],
+      "audit": [
+        {
+          "ProductCode": "D001",
+          "BeforeQty": 10,
+          "AfterQty": 15,
+          "Delta": 5,
+          "EventType": "UPDATE",
+          "Actor": "E003",
+          "Reason": "S3-P",
+          "RecordedAt": "2026-12-05 02:46:26.794000"
+        }
+      ]
+    },
+    "reads": [
+      10,
+      15
+    ],
+    "expected_stock": [
+      15,
+      8
+    ],
+    "actual_stock": [
+      15,
+      8
+    ]
+  },
+  {
+    "case": "repeatable",
+    "environment": {
+      "Version": "17.0.1000.7",
+      "DBName": "MilkTeaShopV20_Verify_Test",
+      "RCSI": false
+    },
+    "sessions": {
+      "A": {
+        "SPID": 87,
+        "OpenTransactions": 0,
+        "IsolationLevel": 3
+      },
+      "B": {
+        "SPID": 89,
+        "OpenTransactions": 0,
+        "IsolationLevel": 2
+      }
+    },
+    "trace": [
+      {
+        "at": "2026-12-05T02:46:26.806555+00:00",
+        "step": "A1",
+        "event": "start",
+        "session": 87,
+        "sql": "\n-- STEP A1\nSET TRANSACTION ISOLATION LEVEL REPEATABLE READ;\nBEGIN TRAN;\nSELECT Quantity FROM dbo.Inventory WHERE ProductCode='D001';\n"
+      },
+      {
+        "at": "2026-12-05T02:46:26.806841+00:00",
+        "step": "A1",
+        "event": "end",
+        "session": 87,
+        "rows": [
+          [
+            {
+              "Quantity": 10
+            }
+          ]
+        ]
+      },
+      {
+        "at": "2026-12-05T02:46:26.807080+00:00",
+        "step": "B1",
+        "event": "start",
+        "session": 89,
+        "sql": "\n-- STEP B1\nEXEC dbo.usp_Receive 'S3-P','E003';\n"
+      },
+      {
+        "at": "2026-12-05T02:46:26.863525+00:00",
+        "event": "lock snapshot",
+        "requests": [
+          {
+            "session_id": 89,
+            "blocking_session_id": 87,
+            "wait_type": "LCK_M_X",
+            "wait_resource": "KEY: 28:72057594047299584 (3c0faa4f03db)"
+          }
+        ],
+        "locks": [
+          {
+            "SessionId": 87,
+            "Resource": "DATABASE",
+            "Mode": "S",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 87,
+            "Resource": "KEY",
+            "Mode": "S",
+            "Status": "GRANT",
+            "KeyResource": "(3c0faa4f03db)                                                                                                                                                                                                                                                  ",
+            "TableName": "Inventory"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "OBJECT",
+            "Mode": "IS",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 87,
+            "Resource": "PAGE",
+            "Mode": "IS",
+            "Status": "GRANT",
+            "KeyResource": "1:336                                                                                                                                                                                                                                                           ",
+            "TableName": "Inventory"
+          },
+          {
+            "SessionId": 89,
+            "Resource": "DATABASE",
+            "Mode": "S",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 89,
+            "Resource": "KEY",
+            "Mode": "U",
+            "Status": "GRANT",
+            "KeyResource": "(3c0faa4f03db)                                                                                                                                                                                                                                                  ",
+            "TableName": "Inventory"
+          },
+          {
+            "SessionId": 89,
+            "Resource": "KEY",
+            "Mode": "RangeS-S",
+            "Status": "GRANT",
+            "KeyResource": "(f5fc9e27c3f1)                                                                                                                                                                                                                                                  ",
+            "TableName": "RestockLine"
+          },
+          {
+            "SessionId": 89,
+            "Resource": "KEY",
+            "Mode": "X",
+            "Status": "CONVERT",
+            "KeyResource": "(3c0faa4f03db)                                                                                                                                                                                                                                                  ",
+            "TableName": "Inventory"
+          },
+          {
+            "SessionId": 89,
+            "Resource": "KEY",
+            "Mode": "U",
+            "Status": "GRANT",
+            "KeyResource": "(21bb46751a0e)                                                                                                                                                                                                                                                  ",
+            "TableName": "Restock"
+          },
+          {
+            "SessionId": 89,
+            "Resource": "OBJECT",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 89,
+            "Resource": "OBJECT",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 89,
+            "Resource": "OBJECT",
+            "Mode": "IS",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 89,
+            "Resource": "PAGE",
+            "Mode": "IU",
+            "Status": "GRANT",
+            "KeyResource": "1:704                                                                                                                                                                                                                                                           ",
+            "TableName": "Restock"
+          },
+          {
+            "SessionId": 89,
+            "Resource": "PAGE",
+            "Mode": "IS",
+            "Status": "GRANT",
+            "KeyResource": "1:712                                                                                                                                                                                                                                                           ",
+            "TableName": "RestockLine"
+          },
+          {
+            "SessionId": 89,
+            "Resource": "PAGE",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "1:336                                                                                                                                                                                                                                                           ",
+            "TableName": "Inventory"
+          }
+        ],
+        "inventory_keys": [
+          {
+            "ProductCode": "D001",
+            "KeyResource": "(3c0faa4f03db)"
+          },
+          {
+            "ProductCode": "D002",
+            "KeyResource": "(002d1f143d21)"
+          }
+        ]
+      },
+      {
+        "at": "2026-12-05T02:46:26.863541+00:00",
+        "step": "A2",
+        "event": "start",
+        "session": 87,
+        "sql": "\n-- STEP A2\nSELECT Quantity FROM dbo.Inventory WHERE ProductCode='D001';\nCOMMIT;\n"
+      },
+      {
+        "at": "2026-12-05T02:46:26.863833+00:00",
+        "step": "A2",
+        "event": "end",
+        "session": 87,
+        "rows": [
+          [
+            {
+              "Quantity": 10
+            }
+          ]
+        ]
+      },
+      {
+        "at": "2026-12-05T02:46:26.864509+00:00",
+        "step": "B1",
+        "event": "end",
+        "session": 89,
+        "rows": []
+      }
+    ],
+    "initial": {
+      "inventory": [
+        {
+          "ProductCode": "D001",
+          "Quantity": 10
+        },
+        {
+          "ProductCode": "D002",
+          "Quantity": 8
+        }
+      ],
+      "orders": [
+        {
+          "OrderNo": "S3-ORDER",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-Q",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-SIX-A",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-SIX-B",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        }
+      ],
+      "lines": [
+        {
+          "OrderNo": "S3-ORDER",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 2,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        },
+        {
+          "OrderNo": "S3-Q",
+          "LineNumber": 1,
+          "ProductCode": "D002",
+          "Quantity": 1,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "7.00"
+        },
+        {
+          "OrderNo": "S3-SIX-A",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 6,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        },
+        {
+          "OrderNo": "S3-SIX-B",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 6,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        }
+      ],
+      "receipts": [
+        {
+          "ReceiptNo": "S3-P",
+          "Status": "PENDING",
+          "ReceivedAt": null,
+          "EmployeeCode": "E003"
+        },
+        {
+          "ReceiptNo": "S3-RQ",
+          "Status": "PENDING",
+          "ReceivedAt": null,
+          "EmployeeCode": "E003"
+        }
+      ],
+      "receipt_lines": [
+        {
+          "ReceiptNo": "S3-P",
+          "ProductCode": "D001",
+          "Quantity": 5
+        },
+        {
+          "ReceiptNo": "S3-RQ",
+          "ProductCode": "D002",
+          "Quantity": 3
+        }
+      ],
+      "audit": []
+    },
+    "final": {
+      "inventory": [
+        {
+          "ProductCode": "D001",
+          "Quantity": 15
+        },
+        {
+          "ProductCode": "D002",
+          "Quantity": 8
+        }
+      ],
+      "orders": [
+        {
+          "OrderNo": "S3-ORDER",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-Q",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-SIX-A",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-SIX-B",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        }
+      ],
+      "lines": [
+        {
+          "OrderNo": "S3-ORDER",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 2,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        },
+        {
+          "OrderNo": "S3-Q",
+          "LineNumber": 1,
+          "ProductCode": "D002",
+          "Quantity": 1,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "7.00"
+        },
+        {
+          "OrderNo": "S3-SIX-A",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 6,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        },
+        {
+          "OrderNo": "S3-SIX-B",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 6,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        }
+      ],
+      "receipts": [
+        {
+          "ReceiptNo": "S3-P",
+          "Status": "RECEIVED",
+          "ReceivedAt": "2026-12-05 02:46:26.864000",
+          "EmployeeCode": "E003"
+        },
+        {
+          "ReceiptNo": "S3-RQ",
+          "Status": "PENDING",
+          "ReceivedAt": null,
+          "EmployeeCode": "E003"
+        }
+      ],
+      "receipt_lines": [
+        {
+          "ReceiptNo": "S3-P",
+          "ProductCode": "D001",
+          "Quantity": 5
+        },
+        {
+          "ReceiptNo": "S3-RQ",
+          "ProductCode": "D002",
+          "Quantity": 3
+        }
+      ],
+      "audit": [
+        {
+          "ProductCode": "D001",
+          "BeforeQty": 10,
+          "AfterQty": 15,
+          "Delta": 5,
+          "EventType": "UPDATE",
+          "Actor": "E003",
+          "Reason": "S3-P",
+          "RecordedAt": "2026-12-05 02:46:26.864000"
+        }
+      ]
+    },
+    "reads": [
+      10,
+      10
+    ],
+    "expected_stock": [
+      15,
+      8
+    ],
+    "actual_stock": [
+      15,
+      8
+    ]
+  },
+  {
+    "case": "deadlock",
+    "environment": {
+      "Version": "17.0.1000.7",
+      "DBName": "MilkTeaShopV20_Verify_Test",
+      "RCSI": false
+    },
+    "sessions": {
+      "A": {
+        "SPID": 87,
+        "OpenTransactions": 0,
+        "IsolationLevel": 2
+      },
+      "B": {
+        "SPID": 89,
+        "OpenTransactions": 0,
+        "IsolationLevel": 2
+      }
+    },
+    "trace": [
+      {
+        "at": "2026-12-05T02:46:26.876170+00:00",
+        "step": "A1",
+        "event": "start",
+        "session": 87,
+        "sql": "\n-- STEP A1\nBEGIN TRAN;\nEXEC dbo.usp_CompleteOrder 'S3-ORDER','E001';\n"
+      },
+      {
+        "at": "2026-12-05T02:46:26.876896+00:00",
+        "step": "A1",
+        "event": "end",
+        "session": 87,
+        "rows": []
+      },
+      {
+        "at": "2026-12-05T02:46:26.876910+00:00",
+        "step": "B1",
+        "event": "start",
+        "session": 89,
+        "sql": "\n-- STEP B1\nSET DEADLOCK_PRIORITY LOW;\nBEGIN TRAN;\nEXEC dbo.usp_Receive 'S3-RQ','E003';\n"
+      },
+      {
+        "at": "2026-12-05T02:46:26.877533+00:00",
+        "step": "B1",
+        "event": "end",
+        "session": 89,
+        "rows": []
+      },
+      {
+        "at": "2026-12-05T02:46:26.877745+00:00",
+        "step": "A2",
+        "event": "start",
+        "session": 87,
+        "sql": "\n-- STEP A2\nEXEC dbo.usp_CompleteOrder 'S3-Q','E001';\nCOMMIT;\n"
+      },
+      {
+        "at": "2026-12-05T02:46:26.935423+00:00",
+        "event": "lock snapshot",
+        "requests": [
+          {
+            "session_id": 87,
+            "blocking_session_id": 89,
+            "wait_type": "LCK_M_U",
+            "wait_resource": "KEY: 28:72057594047299584 (002d1f143d21)"
+          }
+        ],
+        "locks": [
+          {
+            "SessionId": 87,
+            "Resource": "DATABASE",
+            "Mode": "S",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 87,
+            "Resource": "KEY",
+            "Mode": "X",
+            "Status": "GRANT",
+            "KeyResource": "(ca5ad543f0a7)                                                                                                                                                                                                                                                  ",
+            "TableName": "ShopOrder"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "KEY",
+            "Mode": "X",
+            "Status": "GRANT",
+            "KeyResource": "(3c0faa4f03db)                                                                                                                                                                                                                                                  ",
+            "TableName": "Inventory"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "KEY",
+            "Mode": "RangeS-U",
+            "Status": "GRANT",
+            "KeyResource": "(be21ea4257b5)                                                                                                                                                                                                                                                  ",
+            "TableName": "OrderLine"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "KEY",
+            "Mode": "X",
+            "Status": "GRANT",
+            "KeyResource": "(57b6f35df702)                                                                                                                                                                                                                                                  ",
+            "TableName": "ShopOrder"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "KEY",
+            "Mode": "RangeX-X",
+            "Status": "GRANT",
+            "KeyResource": "(46a12712ae3c)                                                                                                                                                                                                                                                  ",
+            "TableName": "OrderLine"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "KEY",
+            "Mode": "RangeX-X",
+            "Status": "GRANT",
+            "KeyResource": "(53dc15d3a8a1)                                                                                                                                                                                                                                                  ",
+            "TableName": "OrderLine"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "KEY",
+            "Mode": "X",
+            "Status": "GRANT",
+            "KeyResource": "(036d9ed30da4)                                                                                                                                                                                                                                                  ",
+            "TableName": "StockAudit"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "KEY",
+            "Mode": "U",
+            "Status": "WAIT",
+            "KeyResource": "(002d1f143d21)                                                                                                                                                                                                                                                  ",
+            "TableName": "Inventory"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "OBJECT",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 87,
+            "Resource": "OBJECT",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 87,
+            "Resource": "OBJECT",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 87,
+            "Resource": "OBJECT",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 87,
+            "Resource": "PAGE",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "1:336                                                                                                                                                                                                                                                           ",
+            "TableName": "Inventory"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "PAGE",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "1:416                                                                                                                                                                                                                                                           ",
+            "TableName": "ShopOrder"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "PAGE",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "1:424                                                                                                                                                                                                                                                           ",
+            "TableName": "OrderLine"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "PAGE",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "1:640                                                                                                                                                                                                                                                           ",
+            "TableName": "StockAudit"
+          },
+          {
+            "SessionId": 89,
+            "Resource": "DATABASE",
+            "Mode": "S",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 89,
+            "Resource": "KEY",
+            "Mode": "X",
+            "Status": "GRANT",
+            "KeyResource": "(9d9a039a0802)                                                                                                                                                                                                                                                  ",
+            "TableName": "Restock"
+          },
+          {
+            "SessionId": 89,
+            "Resource": "KEY",
+            "Mode": "X",
+            "Status": "GRANT",
+            "KeyResource": "(002d1f143d21)                                                                                                                                                                                                                                                  ",
+            "TableName": "Inventory"
+          },
+          {
+            "SessionId": 89,
+            "Resource": "KEY",
+            "Mode": "RangeS-S",
+            "Status": "GRANT",
+            "KeyResource": "(ffffffffffff)                                                                                                                                                                                                                                                  ",
+            "TableName": "RestockLine"
+          },
+          {
+            "SessionId": 89,
+            "Resource": "KEY",
+            "Mode": "X",
+            "Status": "GRANT",
+            "KeyResource": "(5a53163d6c91)                                                                                                                                                                                                                                                  ",
+            "TableName": "StockAudit"
+          },
+          {
+            "SessionId": 89,
+            "Resource": "KEY",
+            "Mode": "RangeS-S",
+            "Status": "GRANT",
+            "KeyResource": "(7ce12d5f1379)                                                                                                                                                                                                                                                  ",
+            "TableName": "RestockLine"
+          },
+          {
+            "SessionId": 89,
+            "Resource": "OBJECT",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 89,
+            "Resource": "OBJECT",
+            "Mode": "IS",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 89,
+            "Resource": "OBJECT",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 89,
+            "Resource": "OBJECT",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 89,
+            "Resource": "PAGE",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "1:336                                                                                                                                                                                                                                                           ",
+            "TableName": "Inventory"
+          },
+          {
+            "SessionId": 89,
+            "Resource": "PAGE",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "1:704                                                                                                                                                                                                                                                           ",
+            "TableName": "Restock"
+          },
+          {
+            "SessionId": 89,
+            "Resource": "PAGE",
+            "Mode": "IS",
+            "Status": "GRANT",
+            "KeyResource": "1:712                                                                                                                                                                                                                                                           ",
+            "TableName": "RestockLine"
+          },
+          {
+            "SessionId": 89,
+            "Resource": "PAGE",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "1:640                                                                                                                                                                                                                                                           ",
+            "TableName": "StockAudit"
+          }
+        ],
+        "inventory_keys": [
+          {
+            "ProductCode": "D001",
+            "KeyResource": "(3c0faa4f03db)"
+          },
+          {
+            "ProductCode": "D002",
+            "KeyResource": "(002d1f143d21)"
+          }
+        ]
+      },
+      {
+        "at": "2026-12-05T02:46:26.935881+00:00",
+        "step": "B2",
+        "event": "start",
+        "session": 89,
+        "sql": "\n-- STEP B2\nEXEC dbo.usp_Receive 'S3-P','E003';\nCOMMIT;\n"
+      },
+      {
+        "at": "2026-12-05T02:46:29.195771+00:00",
+        "step": "B2",
+        "event": "error",
+        "session": 89,
+        "message": "('40001', '[40001] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]事务(进程 ID 89)与另一个进程被死锁在 锁 资源上，并且已被选作死锁牺牲品。请重新运行该事务。 (1205) (SQLExecDirectW)')"
+      },
+      {
+        "at": "2026-12-05T02:46:29.197904+00:00",
+        "step": "A2",
+        "event": "end",
+        "session": 87,
+        "rows": []
+      }
+    ],
+    "initial": {
+      "inventory": [
+        {
+          "ProductCode": "D001",
+          "Quantity": 10
+        },
+        {
+          "ProductCode": "D002",
+          "Quantity": 8
+        }
+      ],
+      "orders": [
+        {
+          "OrderNo": "S3-ORDER",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-Q",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-SIX-A",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-SIX-B",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        }
+      ],
+      "lines": [
+        {
+          "OrderNo": "S3-ORDER",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 2,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        },
+        {
+          "OrderNo": "S3-Q",
+          "LineNumber": 1,
+          "ProductCode": "D002",
+          "Quantity": 1,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "7.00"
+        },
+        {
+          "OrderNo": "S3-SIX-A",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 6,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        },
+        {
+          "OrderNo": "S3-SIX-B",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 6,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        }
+      ],
+      "receipts": [
+        {
+          "ReceiptNo": "S3-P",
+          "Status": "PENDING",
+          "ReceivedAt": null,
+          "EmployeeCode": "E003"
+        },
+        {
+          "ReceiptNo": "S3-RQ",
+          "Status": "PENDING",
+          "ReceivedAt": null,
+          "EmployeeCode": "E003"
+        }
+      ],
+      "receipt_lines": [
+        {
+          "ReceiptNo": "S3-P",
+          "ProductCode": "D001",
+          "Quantity": 5
+        },
+        {
+          "ReceiptNo": "S3-RQ",
+          "ProductCode": "D002",
+          "Quantity": 3
+        }
+      ],
+      "audit": []
+    },
+    "final": {
+      "inventory": [
+        {
+          "ProductCode": "D001",
+          "Quantity": 8
+        },
+        {
+          "ProductCode": "D002",
+          "Quantity": 7
+        }
+      ],
+      "orders": [
+        {
+          "OrderNo": "S3-ORDER",
+          "Status": "COMPLETED",
+          "PaidAmount": "12.00",
+          "StockApplied": true
+        },
+        {
+          "OrderNo": "S3-Q",
+          "Status": "COMPLETED",
+          "PaidAmount": "7.00",
+          "StockApplied": true
+        },
+        {
+          "OrderNo": "S3-SIX-A",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-SIX-B",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        }
+      ],
+      "lines": [
+        {
+          "OrderNo": "S3-ORDER",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 2,
+          "ListPrice": "6.00",
+          "DiscountRate": "0.0000",
+          "UnitPrice": "6.00"
+        },
+        {
+          "OrderNo": "S3-Q",
+          "LineNumber": 1,
+          "ProductCode": "D002",
+          "Quantity": 1,
+          "ListPrice": "7.00",
+          "DiscountRate": "0.0000",
+          "UnitPrice": "7.00"
+        },
+        {
+          "OrderNo": "S3-SIX-A",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 6,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        },
+        {
+          "OrderNo": "S3-SIX-B",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 6,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        }
+      ],
+      "receipts": [
+        {
+          "ReceiptNo": "S3-P",
+          "Status": "PENDING",
+          "ReceivedAt": null,
+          "EmployeeCode": "E003"
+        },
+        {
+          "ReceiptNo": "S3-RQ",
+          "Status": "PENDING",
+          "ReceivedAt": null,
+          "EmployeeCode": "E003"
+        }
+      ],
+      "receipt_lines": [
+        {
+          "ReceiptNo": "S3-P",
+          "ProductCode": "D001",
+          "Quantity": 5
+        },
+        {
+          "ReceiptNo": "S3-RQ",
+          "ProductCode": "D002",
+          "Quantity": 3
+        }
+      ],
+      "audit": [
+        {
+          "ProductCode": "D001",
+          "BeforeQty": 10,
+          "AfterQty": 8,
+          "Delta": -2,
+          "EventType": "UPDATE",
+          "Actor": "E001",
+          "Reason": "S3-ORDER",
+          "RecordedAt": "2026-12-05 02:46:26.877000"
+        },
+        {
+          "ProductCode": "D002",
+          "BeforeQty": 8,
+          "AfterQty": 7,
+          "Delta": -1,
+          "EventType": "UPDATE",
+          "Actor": "E001",
+          "Reason": "S3-Q",
+          "RecordedAt": "2026-12-05 02:46:29.195000"
+        }
+      ]
+    },
+    "reads": [],
+    "expected_stock": [
+      8,
+      7
+    ],
+    "actual_stock": [
+      8,
+      7
+    ]
+  },
+  {
+    "case": "ordered",
+    "environment": {
+      "Version": "17.0.1000.7",
+      "DBName": "MilkTeaShopV20_Verify_Test",
+      "RCSI": false
+    },
+    "sessions": {
+      "A": {
+        "SPID": 87,
+        "OpenTransactions": 0,
+        "IsolationLevel": 2
+      },
+      "B": {
+        "SPID": 89,
+        "OpenTransactions": 0,
+        "IsolationLevel": 2
+      }
+    },
+    "trace": [
+      {
+        "at": "2026-12-05T02:46:29.208966+00:00",
+        "step": "A1",
+        "event": "start",
+        "session": 87,
+        "sql": "\n-- STEP A1\nBEGIN TRAN;\nEXEC dbo.usp_CompleteOrder 'S3-ORDER','E001';\n"
+      },
+      {
+        "at": "2026-12-05T02:46:29.209949+00:00",
+        "step": "A1",
+        "event": "end",
+        "session": 87,
+        "rows": []
+      },
+      {
+        "at": "2026-12-05T02:46:29.210177+00:00",
+        "step": "B1",
+        "event": "start",
+        "session": 89,
+        "sql": "\n-- STEP B1\nBEGIN TRAN;\nEXEC dbo.usp_Receive 'S3-P','E003';\nEXEC dbo.usp_Receive 'S3-RQ','E003';\nCOMMIT;\n"
+      },
+      {
+        "at": "2026-12-05T02:46:29.264977+00:00",
+        "event": "lock snapshot",
+        "requests": [
+          {
+            "session_id": 89,
+            "blocking_session_id": 87,
+            "wait_type": "LCK_M_U",
+            "wait_resource": "KEY: 28:72057594047299584 (3c0faa4f03db)"
+          }
+        ],
+        "locks": [
+          {
+            "SessionId": 87,
+            "Resource": "DATABASE",
+            "Mode": "S",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 87,
+            "Resource": "KEY",
+            "Mode": "X",
+            "Status": "GRANT",
+            "KeyResource": "(57b6f35df702)                                                                                                                                                                                                                                                  ",
+            "TableName": "ShopOrder"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "KEY",
+            "Mode": "RangeS-U",
+            "Status": "GRANT",
+            "KeyResource": "(46a12712ae3c)                                                                                                                                                                                                                                                  ",
+            "TableName": "OrderLine"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "KEY",
+            "Mode": "X",
+            "Status": "GRANT",
+            "KeyResource": "(3c0faa4f03db)                                                                                                                                                                                                                                                  ",
+            "TableName": "Inventory"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "KEY",
+            "Mode": "RangeX-X",
+            "Status": "GRANT",
+            "KeyResource": "(53dc15d3a8a1)                                                                                                                                                                                                                                                  ",
+            "TableName": "OrderLine"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "KEY",
+            "Mode": "X",
+            "Status": "GRANT",
+            "KeyResource": "(d54ba5b101ed)                                                                                                                                                                                                                                                  ",
+            "TableName": "StockAudit"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "OBJECT",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 87,
+            "Resource": "OBJECT",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 87,
+            "Resource": "OBJECT",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 87,
+            "Resource": "OBJECT",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 87,
+            "Resource": "PAGE",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "1:336                                                                                                                                                                                                                                                           ",
+            "TableName": "Inventory"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "PAGE",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "1:416                                                                                                                                                                                                                                                           ",
+            "TableName": "ShopOrder"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "PAGE",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "1:424                                                                                                                                                                                                                                                           ",
+            "TableName": "OrderLine"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "PAGE",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "1:640                                                                                                                                                                                                                                                           ",
+            "TableName": "StockAudit"
+          },
+          {
+            "SessionId": 89,
+            "Resource": "DATABASE",
+            "Mode": "S",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 89,
+            "Resource": "KEY",
+            "Mode": "U",
+            "Status": "WAIT",
+            "KeyResource": "(3c0faa4f03db)                                                                                                                                                                                                                                                  ",
+            "TableName": "Inventory"
+          },
+          {
+            "SessionId": 89,
+            "Resource": "KEY",
+            "Mode": "U",
+            "Status": "GRANT",
+            "KeyResource": "(21bb46751a0e)                                                                                                                                                                                                                                                  ",
+            "TableName": "Restock"
+          },
+          {
+            "SessionId": 89,
+            "Resource": "KEY",
+            "Mode": "RangeS-S",
+            "Status": "GRANT",
+            "KeyResource": "(f5fc9e27c3f1)                                                                                                                                                                                                                                                  ",
+            "TableName": "RestockLine"
+          },
+          {
+            "SessionId": 89,
+            "Resource": "OBJECT",
+            "Mode": "IS",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 89,
+            "Resource": "OBJECT",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 89,
+            "Resource": "OBJECT",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 89,
+            "Resource": "PAGE",
+            "Mode": "IU",
+            "Status": "GRANT",
+            "KeyResource": "1:336                                                                                                                                                                                                                                                           ",
+            "TableName": "Inventory"
+          },
+          {
+            "SessionId": 89,
+            "Resource": "PAGE",
+            "Mode": "IU",
+            "Status": "GRANT",
+            "KeyResource": "1:704                                                                                                                                                                                                                                                           ",
+            "TableName": "Restock"
+          },
+          {
+            "SessionId": 89,
+            "Resource": "PAGE",
+            "Mode": "IS",
+            "Status": "GRANT",
+            "KeyResource": "1:712                                                                                                                                                                                                                                                           ",
+            "TableName": "RestockLine"
+          }
+        ],
+        "inventory_keys": [
+          {
+            "ProductCode": "D001",
+            "KeyResource": "(3c0faa4f03db)"
+          },
+          {
+            "ProductCode": "D002",
+            "KeyResource": "(002d1f143d21)"
+          }
+        ]
+      },
+      {
+        "at": "2026-12-05T02:46:29.264993+00:00",
+        "step": "A2",
+        "event": "start",
+        "session": 87,
+        "sql": "\n-- STEP A2\nEXEC dbo.usp_CompleteOrder 'S3-Q','E001';\nCOMMIT;\n"
+      },
+      {
+        "at": "2026-12-05T02:46:29.267599+00:00",
+        "step": "A2",
+        "event": "end",
+        "session": 87,
+        "rows": []
+      },
+      {
+        "at": "2026-12-05T02:46:29.268269+00:00",
+        "step": "B1",
+        "event": "end",
+        "session": 89,
+        "rows": []
+      }
+    ],
+    "initial": {
+      "inventory": [
+        {
+          "ProductCode": "D001",
+          "Quantity": 10
+        },
+        {
+          "ProductCode": "D002",
+          "Quantity": 8
+        }
+      ],
+      "orders": [
+        {
+          "OrderNo": "S3-ORDER",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-Q",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-SIX-A",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-SIX-B",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        }
+      ],
+      "lines": [
+        {
+          "OrderNo": "S3-ORDER",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 2,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        },
+        {
+          "OrderNo": "S3-Q",
+          "LineNumber": 1,
+          "ProductCode": "D002",
+          "Quantity": 1,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "7.00"
+        },
+        {
+          "OrderNo": "S3-SIX-A",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 6,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        },
+        {
+          "OrderNo": "S3-SIX-B",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 6,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        }
+      ],
+      "receipts": [
+        {
+          "ReceiptNo": "S3-P",
+          "Status": "PENDING",
+          "ReceivedAt": null,
+          "EmployeeCode": "E003"
+        },
+        {
+          "ReceiptNo": "S3-RQ",
+          "Status": "PENDING",
+          "ReceivedAt": null,
+          "EmployeeCode": "E003"
+        }
+      ],
+      "receipt_lines": [
+        {
+          "ReceiptNo": "S3-P",
+          "ProductCode": "D001",
+          "Quantity": 5
+        },
+        {
+          "ReceiptNo": "S3-RQ",
+          "ProductCode": "D002",
+          "Quantity": 3
+        }
+      ],
+      "audit": []
+    },
+    "final": {
+      "inventory": [
+        {
+          "ProductCode": "D001",
+          "Quantity": 13
+        },
+        {
+          "ProductCode": "D002",
+          "Quantity": 10
+        }
+      ],
+      "orders": [
+        {
+          "OrderNo": "S3-ORDER",
+          "Status": "COMPLETED",
+          "PaidAmount": "12.00",
+          "StockApplied": true
+        },
+        {
+          "OrderNo": "S3-Q",
+          "Status": "COMPLETED",
+          "PaidAmount": "7.00",
+          "StockApplied": true
+        },
+        {
+          "OrderNo": "S3-SIX-A",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-SIX-B",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        }
+      ],
+      "lines": [
+        {
+          "OrderNo": "S3-ORDER",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 2,
+          "ListPrice": "6.00",
+          "DiscountRate": "0.0000",
+          "UnitPrice": "6.00"
+        },
+        {
+          "OrderNo": "S3-Q",
+          "LineNumber": 1,
+          "ProductCode": "D002",
+          "Quantity": 1,
+          "ListPrice": "7.00",
+          "DiscountRate": "0.0000",
+          "UnitPrice": "7.00"
+        },
+        {
+          "OrderNo": "S3-SIX-A",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 6,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        },
+        {
+          "OrderNo": "S3-SIX-B",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 6,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        }
+      ],
+      "receipts": [
+        {
+          "ReceiptNo": "S3-P",
+          "Status": "RECEIVED",
+          "ReceivedAt": "2026-12-05 02:46:29.267000",
+          "EmployeeCode": "E003"
+        },
+        {
+          "ReceiptNo": "S3-RQ",
+          "Status": "RECEIVED",
+          "ReceivedAt": "2026-12-05 02:46:29.268000",
+          "EmployeeCode": "E003"
+        }
+      ],
+      "receipt_lines": [
+        {
+          "ReceiptNo": "S3-P",
+          "ProductCode": "D001",
+          "Quantity": 5
+        },
+        {
+          "ReceiptNo": "S3-RQ",
+          "ProductCode": "D002",
+          "Quantity": 3
+        }
+      ],
+      "audit": [
+        {
+          "ProductCode": "D001",
+          "BeforeQty": 10,
+          "AfterQty": 8,
+          "Delta": -2,
+          "EventType": "UPDATE",
+          "Actor": "E001",
+          "Reason": "S3-ORDER",
+          "RecordedAt": "2026-12-05 02:46:29.209000"
+        },
+        {
+          "ProductCode": "D002",
+          "BeforeQty": 8,
+          "AfterQty": 7,
+          "Delta": -1,
+          "EventType": "UPDATE",
+          "Actor": "E001",
+          "Reason": "S3-Q",
+          "RecordedAt": "2026-12-05 02:46:29.266000"
+        },
+        {
+          "ProductCode": "D001",
+          "BeforeQty": 8,
+          "AfterQty": 13,
+          "Delta": 5,
+          "EventType": "UPDATE",
+          "Actor": "E003",
+          "Reason": "S3-P",
+          "RecordedAt": "2026-12-05 02:46:29.267000"
+        },
+        {
+          "ProductCode": "D002",
+          "BeforeQty": 7,
+          "AfterQty": 10,
+          "Delta": 3,
+          "EventType": "UPDATE",
+          "Actor": "E003",
+          "Reason": "S3-RQ",
+          "RecordedAt": "2026-12-05 02:46:29.268000"
+        }
+      ]
+    },
+    "reads": [],
+    "expected_stock": [
+      13,
+      10
+    ],
+    "actual_stock": [
+      13,
+      10
+    ]
+  },
+  {
+    "case": "oversell",
+    "environment": {
+      "Version": "17.0.1000.7",
+      "DBName": "MilkTeaShopV20_Verify_Test",
+      "RCSI": false
+    },
+    "sessions": {
+      "A": {
+        "SPID": 87,
+        "OpenTransactions": 0,
+        "IsolationLevel": 2
+      },
+      "B": {
+        "SPID": 89,
+        "OpenTransactions": 0,
+        "IsolationLevel": 2
+      }
+    },
+    "trace": [
+      {
+        "at": "2026-12-05T02:46:29.280161+00:00",
+        "step": "A1",
+        "event": "start",
+        "session": 87,
+        "sql": "\n-- STEP A1\nBEGIN TRAN;\nEXEC dbo.usp_CompleteOrder 'S3-SIX-A','E001';\n"
+      },
+      {
+        "at": "2026-12-05T02:46:29.281155+00:00",
+        "step": "A1",
+        "event": "end",
+        "session": 87,
+        "rows": []
+      },
+      {
+        "at": "2026-12-05T02:46:29.281373+00:00",
+        "step": "B1",
+        "event": "start",
+        "session": 89,
+        "sql": "\n-- STEP B1\nEXEC dbo.usp_CompleteOrder 'S3-SIX-B','E002';\n"
+      },
+      {
+        "at": "2026-12-05T02:46:29.339598+00:00",
+        "event": "lock snapshot",
+        "requests": [
+          {
+            "session_id": 89,
+            "blocking_session_id": 87,
+            "wait_type": "LCK_M_RS_U",
+            "wait_resource": "KEY: 28:72057594047627264 (1f39a36b2efa)"
+          }
+        ],
+        "locks": [
+          {
+            "SessionId": 87,
+            "Resource": "DATABASE",
+            "Mode": "S",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 87,
+            "Resource": "KEY",
+            "Mode": "RangeS-U",
+            "Status": "GRANT",
+            "KeyResource": "(1f39a36b2efa)                                                                                                                                                                                                                                                  ",
+            "TableName": "OrderLine"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "KEY",
+            "Mode": "X",
+            "Status": "GRANT",
+            "KeyResource": "(3c0faa4f03db)                                                                                                                                                                                                                                                  ",
+            "TableName": "Inventory"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "KEY",
+            "Mode": "RangeX-X",
+            "Status": "GRANT",
+            "KeyResource": "(be21ea4257b5)                                                                                                                                                                                                                                                  ",
+            "TableName": "OrderLine"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "KEY",
+            "Mode": "X",
+            "Status": "GRANT",
+            "KeyResource": "(106ebd60c461)                                                                                                                                                                                                                                                  ",
+            "TableName": "ShopOrder"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "KEY",
+            "Mode": "X",
+            "Status": "GRANT",
+            "KeyResource": "(93a7392a7bdd)                                                                                                                                                                                                                                                  ",
+            "TableName": "StockAudit"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "OBJECT",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 87,
+            "Resource": "OBJECT",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 87,
+            "Resource": "OBJECT",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 87,
+            "Resource": "OBJECT",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 87,
+            "Resource": "PAGE",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "1:424                                                                                                                                                                                                                                                           ",
+            "TableName": "OrderLine"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "PAGE",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "1:640                                                                                                                                                                                                                                                           ",
+            "TableName": "StockAudit"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "PAGE",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "1:336                                                                                                                                                                                                                                                           ",
+            "TableName": "Inventory"
+          },
+          {
+            "SessionId": 87,
+            "Resource": "PAGE",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "1:416                                                                                                                                                                                                                                                           ",
+            "TableName": "ShopOrder"
+          },
+          {
+            "SessionId": 89,
+            "Resource": "DATABASE",
+            "Mode": "S",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 89,
+            "Resource": "KEY",
+            "Mode": "U",
+            "Status": "GRANT",
+            "KeyResource": "(2c4c083bfa9b)                                                                                                                                                                                                                                                  ",
+            "TableName": "ShopOrder"
+          },
+          {
+            "SessionId": 89,
+            "Resource": "KEY",
+            "Mode": "RangeS-U",
+            "Status": "WAIT",
+            "KeyResource": "(1f39a36b2efa)                                                                                                                                                                                                                                                  ",
+            "TableName": "OrderLine"
+          },
+          {
+            "SessionId": 89,
+            "Resource": "OBJECT",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 89,
+            "Resource": "OBJECT",
+            "Mode": "IX",
+            "Status": "GRANT",
+            "KeyResource": "                                                                                                                                                                                                                                                                ",
+            "TableName": null
+          },
+          {
+            "SessionId": 89,
+            "Resource": "PAGE",
+            "Mode": "IU",
+            "Status": "GRANT",
+            "KeyResource": "1:424                                                                                                                                                                                                                                                           ",
+            "TableName": "OrderLine"
+          },
+          {
+            "SessionId": 89,
+            "Resource": "PAGE",
+            "Mode": "IU",
+            "Status": "GRANT",
+            "KeyResource": "1:416                                                                                                                                                                                                                                                           ",
+            "TableName": "ShopOrder"
+          }
+        ],
+        "inventory_keys": [
+          {
+            "ProductCode": "D001",
+            "KeyResource": "(3c0faa4f03db)"
+          },
+          {
+            "ProductCode": "D002",
+            "KeyResource": "(002d1f143d21)"
+          }
+        ]
+      },
+      {
+        "at": "2026-12-05T02:46:29.339616+00:00",
+        "step": "A2",
+        "event": "start",
+        "session": 87,
+        "sql": "\n-- STEP A2\nCOMMIT;\n"
+      },
+      {
+        "at": "2026-12-05T02:46:29.341400+00:00",
+        "step": "A2",
+        "event": "end",
+        "session": 87,
+        "rows": []
+      },
+      {
+        "at": "2026-12-05T02:46:29.342426+00:00",
+        "step": "B1",
+        "event": "error",
+        "session": 89,
+        "message": "('42000', '[42000] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]可售库存不足 (51306) (SQLExecDirectW)')"
+      }
+    ],
+    "initial": {
+      "inventory": [
+        {
+          "ProductCode": "D001",
+          "Quantity": 10
+        },
+        {
+          "ProductCode": "D002",
+          "Quantity": 8
+        }
+      ],
+      "orders": [
+        {
+          "OrderNo": "S3-ORDER",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-Q",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-SIX-A",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-SIX-B",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        }
+      ],
+      "lines": [
+        {
+          "OrderNo": "S3-ORDER",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 2,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        },
+        {
+          "OrderNo": "S3-Q",
+          "LineNumber": 1,
+          "ProductCode": "D002",
+          "Quantity": 1,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "7.00"
+        },
+        {
+          "OrderNo": "S3-SIX-A",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 6,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        },
+        {
+          "OrderNo": "S3-SIX-B",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 6,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        }
+      ],
+      "receipts": [
+        {
+          "ReceiptNo": "S3-P",
+          "Status": "PENDING",
+          "ReceivedAt": null,
+          "EmployeeCode": "E003"
+        },
+        {
+          "ReceiptNo": "S3-RQ",
+          "Status": "PENDING",
+          "ReceivedAt": null,
+          "EmployeeCode": "E003"
+        }
+      ],
+      "receipt_lines": [
+        {
+          "ReceiptNo": "S3-P",
+          "ProductCode": "D001",
+          "Quantity": 5
+        },
+        {
+          "ReceiptNo": "S3-RQ",
+          "ProductCode": "D002",
+          "Quantity": 3
+        }
+      ],
+      "audit": []
+    },
+    "final": {
+      "inventory": [
+        {
+          "ProductCode": "D001",
+          "Quantity": 4
+        },
+        {
+          "ProductCode": "D002",
+          "Quantity": 8
+        }
+      ],
+      "orders": [
+        {
+          "OrderNo": "S3-ORDER",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-Q",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        },
+        {
+          "OrderNo": "S3-SIX-A",
+          "Status": "COMPLETED",
+          "PaidAmount": "36.00",
+          "StockApplied": true
+        },
+        {
+          "OrderNo": "S3-SIX-B",
+          "Status": "DRAFT",
+          "PaidAmount": null,
+          "StockApplied": false
+        }
+      ],
+      "lines": [
+        {
+          "OrderNo": "S3-ORDER",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 2,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        },
+        {
+          "OrderNo": "S3-Q",
+          "LineNumber": 1,
+          "ProductCode": "D002",
+          "Quantity": 1,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "7.00"
+        },
+        {
+          "OrderNo": "S3-SIX-A",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 6,
+          "ListPrice": "6.00",
+          "DiscountRate": "0.0000",
+          "UnitPrice": "6.00"
+        },
+        {
+          "OrderNo": "S3-SIX-B",
+          "LineNumber": 1,
+          "ProductCode": "D001",
+          "Quantity": 6,
+          "ListPrice": null,
+          "DiscountRate": null,
+          "UnitPrice": "6.00"
+        }
+      ],
+      "receipts": [
+        {
+          "ReceiptNo": "S3-P",
+          "Status": "PENDING",
+          "ReceivedAt": null,
+          "EmployeeCode": "E003"
+        },
+        {
+          "ReceiptNo": "S3-RQ",
+          "Status": "PENDING",
+          "ReceivedAt": null,
+          "EmployeeCode": "E003"
+        }
+      ],
+      "receipt_lines": [
+        {
+          "ReceiptNo": "S3-P",
+          "ProductCode": "D001",
+          "Quantity": 5
+        },
+        {
+          "ReceiptNo": "S3-RQ",
+          "ProductCode": "D002",
+          "Quantity": 3
+        }
+      ],
+      "audit": [
+        {
+          "ProductCode": "D001",
+          "BeforeQty": 10,
+          "AfterQty": 4,
+          "Delta": -6,
+          "EventType": "UPDATE",
+          "Actor": "E001",
+          "Reason": "S3-SIX-A",
+          "RecordedAt": "2026-12-05 02:46:29.281000"
+        }
+      ]
+    },
+    "reads": [],
+    "expected_stock": [
+      4,
+      8
+    ],
+    "actual_stock": [
+      4,
+      8
+    ]
+  }
+]

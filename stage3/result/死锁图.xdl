@@ -1,0 +1,141 @@
+<?xml version='1.0' encoding='utf-8'?>
+<deadlock>
+  <victim-list>
+    <victimProcess id="process22d27c99048" />
+  </victim-list>
+  <process-list>
+    <process id="process22d27c99048" taskpriority="5" logused="636" waitresource="KEY: 28:72057594047299584 (3c0faa4f03db)" waittime="2257" ownerId="37011" transactionname="user_transaction" lasttranstarted="2026-12-04T19:46:26.873" XDES="0x22d2b7b0480" lockMode="U" schedulerid="8" kpid="42056" status="suspended" spid="89" sbid="0" ecid="0" priority="-5" trancount="2" lastbatchstarted="2026-12-04T19:46:26.933" lastbatchcompleted="2026-12-04T19:46:26.873" lastattention="1900-01-01T00:00:00.873" isolationlevel="read committed (2)" xactid="37011" currentdb="28" currentdbname="MilkTeaShopV20_Verify_Test" lockTimeout="20000" clientoption1="673319008" clientoption2="128056">
+      <executionStack>
+        <frame procname="MilkTeaShopV20_Verify_Test.dbo.usp_Receive" line="18" stmtstart="2074" stmtend="2258" sqlhandle="0x03001c008a1acf2f2cdc430116b5000001000000000000000000000000000000000000000000000000000000">
+IF EXISTS(SELECT 1 FROM dbo.Inventory WITH(ROWLOCK,UPDLOCK,HOLDLOCK) WHERE ProductCode=@Code    </frame>
+        <frame procname="adhoc" line="3" stmtstart="24" stmtend="90" sqlhandle="0x01001c006af4e93740bf2e2b2d02000000000000000000000000000000000000000000000000000000000000">
+EXEC dbo.usp_Receive 'S3-P','E003    </frame>
+      </executionStack>
+      <stackFrames>
+        <frame id="00" address="0x7FF9CBAA1DD4" pdb="ntdll.pdb" age="1" guid="C031D45B-0DA1-8A6E-74D0-6ED6AB2DD9E1" module="ntdll" rva="0x161DD4" />
+        <frame id="01" address="0x7FF9C8D6BE9F" pdb="kernelbase.pdb" age="1" guid="79B50527-6F14-0450-EB83-DF0440BF06C6" module="kernelbase" rva="0x1BE9F" />
+        <frame id="02" address="0x7FF8F13445A0" pdb="SqlDK.pdb" age="2" guid="7C8CC84D-DE6A-4C69-ADE9-26476DE1880A" module="SqlDK" rva="0x45A0" />
+        <frame id="03" address="0x7FF8F1343FF0" pdb="SqlDK.pdb" age="2" guid="7C8CC84D-DE6A-4C69-ADE9-26476DE1880A" module="SqlDK" rva="0x3FF0" />
+        <frame id="04" address="0x7FF8F1343B66" pdb="SqlDK.pdb" age="2" guid="7C8CC84D-DE6A-4C69-ADE9-26476DE1880A" module="SqlDK" rva="0x3B66" />
+        <frame id="05" address="0x7FF8BB1C855A" pdb="sqlmin.pdb" age="2" guid="FA357897-3BDF-44C2-809E-7A18F87290F6" module="sqlmin" rva="0x9855A" />
+        <frame id="06" address="0x7FF8BB1C87D0" pdb="sqlmin.pdb" age="2" guid="FA357897-3BDF-44C2-809E-7A18F87290F6" module="sqlmin" rva="0x987D0" />
+        <frame id="07" address="0x7FF8BB13D84D" pdb="sqlmin.pdb" age="2" guid="FA357897-3BDF-44C2-809E-7A18F87290F6" module="sqlmin" rva="0xD84D" />
+        <frame id="08" address="0x7FF8BB145599" pdb="sqlmin.pdb" age="2" guid="FA357897-3BDF-44C2-809E-7A18F87290F6" module="sqlmin" rva="0x15599" />
+        <frame id="09" address="0x7FF8BB15016E" pdb="sqlmin.pdb" age="2" guid="FA357897-3BDF-44C2-809E-7A18F87290F6" module="sqlmin" rva="0x2016E" />
+        <frame id="10" address="0x7FF8BB1460DD" pdb="sqlmin.pdb" age="2" guid="FA357897-3BDF-44C2-809E-7A18F87290F6" module="sqlmin" rva="0x160DD" />
+        <frame id="11" address="0x7FF8BB145DFE" pdb="sqlmin.pdb" age="2" guid="FA357897-3BDF-44C2-809E-7A18F87290F6" module="sqlmin" rva="0x15DFE" />
+        <frame id="12" address="0x7FF8BB1643AE" pdb="sqlmin.pdb" age="2" guid="FA357897-3BDF-44C2-809E-7A18F87290F6" module="sqlmin" rva="0x343AE" />
+        <frame id="13" address="0x7FF8FD031955" pdb="SqlTsEs.pdb" age="2" guid="C5ECE3E3-2E27-480B-8FD6-E8C2641F580E" module="SqlTsEs" rva="0x1955" />
+        <frame id="14" address="0x7FF8BB164419" pdb="sqlmin.pdb" age="2" guid="FA357897-3BDF-44C2-809E-7A18F87290F6" module="sqlmin" rva="0x34419" />
+        <frame id="15" address="0x7FF8BB163EBE" pdb="sqlmin.pdb" age="2" guid="FA357897-3BDF-44C2-809E-7A18F87290F6" module="sqlmin" rva="0x33EBE" />
+        <frame id="16" address="0x7FF8BB33D24F" pdb="sqlmin.pdb" age="2" guid="FA357897-3BDF-44C2-809E-7A18F87290F6" module="sqlmin" rva="0x20D24F" />
+        <frame id="17" address="0x7FF8BB160020" pdb="sqlmin.pdb" age="2" guid="FA357897-3BDF-44C2-809E-7A18F87290F6" module="sqlmin" rva="0x30020" />
+        <frame id="18" address="0x7FF8BB173ECE" pdb="sqlmin.pdb" age="2" guid="FA357897-3BDF-44C2-809E-7A18F87290F6" module="sqlmin" rva="0x43ECE" />
+        <frame id="19" address="0x7FF8F199D4D0" pdb="sqllang.pdb" age="2" guid="C2AB4FCA-3E24-4AAB-8C6F-2C3131B0041F" module="sqllang" rva="0x1D4D0" />
+        <frame id="20" address="0x7FF8F1CF09FD" pdb="sqllang.pdb" age="2" guid="C2AB4FCA-3E24-4AAB-8C6F-2C3131B0041F" module="sqllang" rva="0x3709FD" />
+        <frame id="21" address="0x7FF8F1997A07" pdb="sqllang.pdb" age="2" guid="C2AB4FCA-3E24-4AAB-8C6F-2C3131B0041F" module="sqllang" rva="0x17A07" />
+        <frame id="22" address="0x7FF8F19985AE" pdb="sqllang.pdb" age="2" guid="C2AB4FCA-3E24-4AAB-8C6F-2C3131B0041F" module="sqllang" rva="0x185AE" />
+        <frame id="23" address="0x7FF8F1997700" pdb="sqllang.pdb" age="2" guid="C2AB4FCA-3E24-4AAB-8C6F-2C3131B0041F" module="sqllang" rva="0x17700" />
+        <frame id="24" address="0x7FF8F19CB62F" pdb="sqllang.pdb" age="2" guid="C2AB4FCA-3E24-4AAB-8C6F-2C3131B0041F" module="sqllang" rva="0x4B62F" />
+        <frame id="25" address="0x7FF8F19CB451" pdb="sqllang.pdb" age="2" guid="C2AB4FCA-3E24-4AAB-8C6F-2C3131B0041F" module="sqllang" rva="0x4B451" />
+        <frame id="26" address="0x7FF8F19CB278" pdb="sqllang.pdb" age="2" guid="C2AB4FCA-3E24-4AAB-8C6F-2C3131B0041F" module="sqllang" rva="0x4B278" />
+        <frame id="27" address="0x7FF8F1997A07" pdb="sqllang.pdb" age="2" guid="C2AB4FCA-3E24-4AAB-8C6F-2C3131B0041F" module="sqllang" rva="0x17A07" />
+        <frame id="28" address="0x7FF8F19985AE" pdb="sqllang.pdb" age="2" guid="C2AB4FCA-3E24-4AAB-8C6F-2C3131B0041F" module="sqllang" rva="0x185AE" />
+        <frame id="29" address="0x7FF8F1997700" pdb="sqllang.pdb" age="2" guid="C2AB4FCA-3E24-4AAB-8C6F-2C3131B0041F" module="sqllang" rva="0x17700" />
+        <frame id="30" address="0x7FF8F19A2E8B" pdb="sqllang.pdb" age="2" guid="C2AB4FCA-3E24-4AAB-8C6F-2C3131B0041F" module="sqllang" rva="0x22E8B" />
+        <frame id="31" address="0x7FF8F19956F1" pdb="sqllang.pdb" age="2" guid="C2AB4FCA-3E24-4AAB-8C6F-2C3131B0041F" module="sqllang" rva="0x156F1" />
+        <frame id="32" address="0x7FF8F1995402" pdb="sqllang.pdb" age="2" guid="C2AB4FCA-3E24-4AAB-8C6F-2C3131B0041F" module="sqllang" rva="0x15402" />
+        <frame id="33" address="0x7FF8F1349165" pdb="SqlDK.pdb" age="2" guid="7C8CC84D-DE6A-4C69-ADE9-26476DE1880A" module="SqlDK" rva="0x9165" />
+        <frame id="34" address="0x7FF8F1349880" pdb="SqlDK.pdb" age="2" guid="7C8CC84D-DE6A-4C69-ADE9-26476DE1880A" module="SqlDK" rva="0x9880" />
+        <frame id="35" address="0x7FF8F13494E3" pdb="SqlDK.pdb" age="2" guid="7C8CC84D-DE6A-4C69-ADE9-26476DE1880A" module="SqlDK" rva="0x94E3" />
+        <frame id="36" address="0x7FF8F1376058" pdb="SqlDK.pdb" age="2" guid="7C8CC84D-DE6A-4C69-ADE9-26476DE1880A" module="SqlDK" rva="0x36058" />
+        <frame id="37" address="0x7FF8F137619C" pdb="SqlDK.pdb" age="2" guid="7C8CC84D-DE6A-4C69-ADE9-26476DE1880A" module="SqlDK" rva="0x3619C" />
+        <frame id="38" address="0x7FF8F13766F6" pdb="SqlDK.pdb" age="2" guid="7C8CC84D-DE6A-4C69-ADE9-26476DE1880A" module="SqlDK" rva="0x366F6" />
+        <frame id="39" address="0x7FF8F137640B" pdb="SqlDK.pdb" age="2" guid="7C8CC84D-DE6A-4C69-ADE9-26476DE1880A" module="SqlDK" rva="0x3640B" />
+      </stackFrames>
+      <inputbuf>
+
+-- STEP B2
+EXEC dbo.usp_Receive 'S3-P','E003';
+COMMIT;
+   </inputbuf>
+    </process>
+    <process id="process22d21c3f438" taskpriority="0" logused="1156" waitresource="KEY: 28:72057594047299584 (002d1f143d21)" waittime="2315" ownerId="37004" transactionname="user_transaction" lasttranstarted="2026-12-04T19:46:26.873" XDES="0x22d2b7a4480" lockMode="U" schedulerid="8" kpid="40428" status="suspended" spid="87" sbid="0" ecid="0" priority="0" trancount="3" lastbatchstarted="2026-12-04T19:46:26.877" lastbatchcompleted="2026-12-04T19:46:26.873" lastattention="1900-01-01T00:00:00.873" isolationlevel="read committed (2)" xactid="37004" currentdb="28" currentdbname="MilkTeaShopV20_Verify_Test" lockTimeout="20000" clientoption1="673319008" clientoption2="128056">
+      <executionStack>
+        <frame procname="MilkTeaShopV20_Verify_Test.dbo.tr_OrderComplete" line="34" stmtstart="4160" stmtend="4428" sqlhandle="0x03001c00fc62b7317a22450116b5000000000000000000000000000000000000000000000000000000000000">
+UPDATE dbo.Inventory WITH(ROWLOCK) SET Quantity=Quantity-@Qty,UpdatedAt=SYSUTCDATETIME()
+    WHERE ProductCode=@Code AND Quantity&gt;=@Qt    </frame>
+        <frame procname="MilkTeaShopV20_Verify_Test.dbo.usp_CompleteOrder" line="18" stmtstart="2088" stmtend="2328" sqlhandle="0x03001c0018d2e62d2adc430116b5000001000000000000000000000000000000000000000000000000000000">
+UPDATE dbo.ShopOrder SET Status='COMPLETED',EmployeeCode=@Employee,StockApplied=1,PaidAmount=@Paid WHERE OrderNo=@OrderN    </frame>
+        <frame procname="adhoc" line="3" stmtstart="24" stmtend="102" sqlhandle="0x01001c00e7793f0df023d92a2d02000000000000000000000000000000000000000000000000000000000000">
+EXEC dbo.usp_CompleteOrder 'S3-Q','E001    </frame>
+      </executionStack>
+      <stackFrames>
+        <frame id="00" address="0x7FF9CBAA5664" pdb="ntdll.pdb" age="1" guid="C031D45B-0DA1-8A6E-74D0-6ED6AB2DD9E1" module="ntdll" rva="0x165664" />
+        <frame id="01" address="0x7FF9C8E0BEFC" pdb="kernelbase.pdb" age="1" guid="79B50527-6F14-0450-EB83-DF0440BF06C6" module="kernelbase" rva="0xBBEFC" />
+        <frame id="02" address="0x7FF8F13465CA" pdb="SqlDK.pdb" age="2" guid="7C8CC84D-DE6A-4C69-ADE9-26476DE1880A" module="SqlDK" rva="0x65CA" />
+        <frame id="03" address="0x7FF8F13464ED" pdb="SqlDK.pdb" age="2" guid="7C8CC84D-DE6A-4C69-ADE9-26476DE1880A" module="SqlDK" rva="0x64ED" />
+        <frame id="04" address="0x7FF8F134216C" pdb="SqlDK.pdb" age="2" guid="7C8CC84D-DE6A-4C69-ADE9-26476DE1880A" module="SqlDK" rva="0x216C" />
+        <frame id="05" address="0x7FF8F1343FF0" pdb="SqlDK.pdb" age="2" guid="7C8CC84D-DE6A-4C69-ADE9-26476DE1880A" module="SqlDK" rva="0x3FF0" />
+        <frame id="06" address="0x7FF8F1343B66" pdb="SqlDK.pdb" age="2" guid="7C8CC84D-DE6A-4C69-ADE9-26476DE1880A" module="SqlDK" rva="0x3B66" />
+        <frame id="07" address="0x7FF8BB1C855A" pdb="sqlmin.pdb" age="2" guid="FA357897-3BDF-44C2-809E-7A18F87290F6" module="sqlmin" rva="0x9855A" />
+        <frame id="08" address="0x7FF8BB1C87D0" pdb="sqlmin.pdb" age="2" guid="FA357897-3BDF-44C2-809E-7A18F87290F6" module="sqlmin" rva="0x987D0" />
+        <frame id="09" address="0x7FF8BB13D84D" pdb="sqlmin.pdb" age="2" guid="FA357897-3BDF-44C2-809E-7A18F87290F6" module="sqlmin" rva="0xD84D" />
+        <frame id="10" address="0x7FF8BB145599" pdb="sqlmin.pdb" age="2" guid="FA357897-3BDF-44C2-809E-7A18F87290F6" module="sqlmin" rva="0x15599" />
+        <frame id="11" address="0x7FF8BB15016E" pdb="sqlmin.pdb" age="2" guid="FA357897-3BDF-44C2-809E-7A18F87290F6" module="sqlmin" rva="0x2016E" />
+        <frame id="12" address="0x7FF8BB1460DD" pdb="sqlmin.pdb" age="2" guid="FA357897-3BDF-44C2-809E-7A18F87290F6" module="sqlmin" rva="0x160DD" />
+        <frame id="13" address="0x7FF8BB145DFE" pdb="sqlmin.pdb" age="2" guid="FA357897-3BDF-44C2-809E-7A18F87290F6" module="sqlmin" rva="0x15DFE" />
+        <frame id="14" address="0x7FF8BB1643AE" pdb="sqlmin.pdb" age="2" guid="FA357897-3BDF-44C2-809E-7A18F87290F6" module="sqlmin" rva="0x343AE" />
+        <frame id="15" address="0x7FF8FD031955" pdb="SqlTsEs.pdb" age="2" guid="C5ECE3E3-2E27-480B-8FD6-E8C2641F580E" module="SqlTsEs" rva="0x1955" />
+        <frame id="16" address="0x7FF8BB164419" pdb="sqlmin.pdb" age="2" guid="FA357897-3BDF-44C2-809E-7A18F87290F6" module="sqlmin" rva="0x34419" />
+        <frame id="17" address="0x7FF8BB17B06D" pdb="sqlmin.pdb" age="2" guid="FA357897-3BDF-44C2-809E-7A18F87290F6" module="sqlmin" rva="0x4B06D" />
+        <frame id="18" address="0x7FF8BB1ABACB" pdb="sqlmin.pdb" age="2" guid="FA357897-3BDF-44C2-809E-7A18F87290F6" module="sqlmin" rva="0x7BACB" />
+        <frame id="19" address="0x7FF8BB160020" pdb="sqlmin.pdb" age="2" guid="FA357897-3BDF-44C2-809E-7A18F87290F6" module="sqlmin" rva="0x30020" />
+        <frame id="20" address="0x7FF8BB343985" pdb="sqlmin.pdb" age="2" guid="FA357897-3BDF-44C2-809E-7A18F87290F6" module="sqlmin" rva="0x213985" />
+        <frame id="21" address="0x7FF8BB160020" pdb="sqlmin.pdb" age="2" guid="FA357897-3BDF-44C2-809E-7A18F87290F6" module="sqlmin" rva="0x30020" />
+        <frame id="22" address="0x7FF8BB173ECE" pdb="sqlmin.pdb" age="2" guid="FA357897-3BDF-44C2-809E-7A18F87290F6" module="sqlmin" rva="0x43ECE" />
+        <frame id="23" address="0x7FF8F199D4D0" pdb="sqllang.pdb" age="2" guid="C2AB4FCA-3E24-4AAB-8C6F-2C3131B0041F" module="sqllang" rva="0x1D4D0" />
+        <frame id="24" address="0x7FF8F19B4AB8" pdb="sqllang.pdb" age="2" guid="C2AB4FCA-3E24-4AAB-8C6F-2C3131B0041F" module="sqllang" rva="0x34AB8" />
+        <frame id="25" address="0x7FF8F19B44D9" pdb="sqllang.pdb" age="2" guid="C2AB4FCA-3E24-4AAB-8C6F-2C3131B0041F" module="sqllang" rva="0x344D9" />
+        <frame id="26" address="0x7FF8F1997A07" pdb="sqllang.pdb" age="2" guid="C2AB4FCA-3E24-4AAB-8C6F-2C3131B0041F" module="sqllang" rva="0x17A07" />
+        <frame id="27" address="0x7FF8F19985AE" pdb="sqllang.pdb" age="2" guid="C2AB4FCA-3E24-4AAB-8C6F-2C3131B0041F" module="sqllang" rva="0x185AE" />
+        <frame id="28" address="0x7FF8F1997700" pdb="sqllang.pdb" age="2" guid="C2AB4FCA-3E24-4AAB-8C6F-2C3131B0041F" module="sqllang" rva="0x17700" />
+        <frame id="29" address="0x7FF8F29E0A13" pdb="sqllang.pdb" age="2" guid="C2AB4FCA-3E24-4AAB-8C6F-2C3131B0041F" module="sqllang" rva="0x1060A13" />
+        <frame id="30" address="0x7FF8F29E04B6" pdb="sqllang.pdb" age="2" guid="C2AB4FCA-3E24-4AAB-8C6F-2C3131B0041F" module="sqllang" rva="0x10604B6" />
+        <frame id="31" address="0x7FF8F1E6AC40" pdb="sqllang.pdb" age="2" guid="C2AB4FCA-3E24-4AAB-8C6F-2C3131B0041F" module="sqllang" rva="0x4EAC40" />
+        <frame id="32" address="0x7FF8F19B44D9" pdb="sqllang.pdb" age="2" guid="C2AB4FCA-3E24-4AAB-8C6F-2C3131B0041F" module="sqllang" rva="0x344D9" />
+        <frame id="33" address="0x7FF8F1997A07" pdb="sqllang.pdb" age="2" guid="C2AB4FCA-3E24-4AAB-8C6F-2C3131B0041F" module="sqllang" rva="0x17A07" />
+        <frame id="34" address="0x7FF8F19985AE" pdb="sqllang.pdb" age="2" guid="C2AB4FCA-3E24-4AAB-8C6F-2C3131B0041F" module="sqllang" rva="0x185AE" />
+        <frame id="35" address="0x7FF8F1997700" pdb="sqllang.pdb" age="2" guid="C2AB4FCA-3E24-4AAB-8C6F-2C3131B0041F" module="sqllang" rva="0x17700" />
+        <frame id="36" address="0x7FF8F19CB62F" pdb="sqllang.pdb" age="2" guid="C2AB4FCA-3E24-4AAB-8C6F-2C3131B0041F" module="sqllang" rva="0x4B62F" />
+        <frame id="37" address="0x7FF8F19CB451" pdb="sqllang.pdb" age="2" guid="C2AB4FCA-3E24-4AAB-8C6F-2C3131B0041F" module="sqllang" rva="0x4B451" />
+        <frame id="38" address="0x7FF8F19CB278" pdb="sqllang.pdb" age="2" guid="C2AB4FCA-3E24-4AAB-8C6F-2C3131B0041F" module="sqllang" rva="0x4B278" />
+        <frame id="39" address="0x7FF8F1997A07" pdb="sqllang.pdb" age="2" guid="C2AB4FCA-3E24-4AAB-8C6F-2C3131B0041F" module="sqllang" rva="0x17A07" />
+      </stackFrames>
+      <inputbuf>
+
+-- STEP A2
+EXEC dbo.usp_CompleteOrder 'S3-Q','E001';
+COMMIT;
+   </inputbuf>
+    </process>
+  </process-list>
+  <resource-list>
+    <keylock hobtid="72057594047299584" dbid="28" objectname="MilkTeaShopV20_Verify_Test.dbo.Inventory" indexname="PK_Inventory" id="lock22d17a7f100" mode="X" associatedObjectId="72057594047299584">
+      <owner-list>
+        <owner id="process22d21c3f438" mode="X" />
+      </owner-list>
+      <waiter-list>
+        <waiter id="process22d27c99048" mode="U" requestType="wait" />
+      </waiter-list>
+    </keylock>
+    <keylock hobtid="72057594047299584" dbid="28" objectname="MilkTeaShopV20_Verify_Test.dbo.Inventory" indexname="PK_Inventory" id="lock22d29fb1780" mode="X" associatedObjectId="72057594047299584">
+      <owner-list>
+        <owner id="process22d27c99048" mode="X" />
+      </owner-list>
+      <waiter-list>
+        <waiter id="process22d21c3f438" mode="U" requestType="wait" />
+      </waiter-list>
+    </keylock>
+  </resource-list>
+</deadlock>
